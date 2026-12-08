@@ -95,6 +95,38 @@ textarea.in{resize:vertical}
 .vc summary:before{content:"▸";transition:.2s}.vc details[open] summary:before{transform:rotate(90deg)}
 .sm{font-size:12px;color:var(--mut);margin-left:auto;white-space:nowrap}
 .late{color:var(--bad)!important;font-weight:600}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
+.ov{--c:#94a3b8;background:#fff;border-radius:20px;box-shadow:var(--sh);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;border:1px solid color-mix(in srgb,var(--c) 22%,#fff)}
+.ov:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.ov .top{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,#fff),color-mix(in srgb,var(--c) 6%,#fff));padding:16px 18px 14px;display:flex;gap:14px;align-items:center}
+.ov .emo{font-size:30px;width:54px;height:54px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 25%,transparent);flex:none}
+.ov .top small{font-size:11.5px;font-weight:700;color:color-mix(in srgb,var(--c) 75%,#000);text-transform:uppercase;letter-spacing:.04em}
+.ov h3{margin:2px 0 0;font:700 19px/1.2 Outfit}
+.ov .bd{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ov .st{color:var(--mut);font-size:13.5px;margin:0;font-style:italic}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pills span{font-size:12px;padding:3px 9px;border-radius:20px;background:#f6f3f8;color:#5b5368}
+.pills span.ok{background:color-mix(in srgb,var(--c) 15%,#fff);color:color-mix(in srgb,var(--c) 70%,#000)}
+.ring{--p:0;width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#eee 0);display:grid;place-items:center;flex:none}
+.ring b{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:11.5px}
+.nxt{font-size:13px;background:#faf8fc;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.ov .ft{display:flex;align-items:center;gap:10px;margin-top:auto}
+.modal .mbox.wide{width:min(1000px,100%)!important;max-width:none!important;padding:0;overflow:hidden}
+.oh{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,#fff),#fff);padding:22px 26px;display:flex;gap:16px;align-items:center}
+.ocols{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:18px;padding:20px 26px 24px}
+@media(max-width:860px){.ocols{grid-template-columns:1fr}}
+.ocols h4{margin:0 0 8px;font:700 15px Outfit;display:flex;gap:6px;align-items:center}
+.ocols .box{background:#fcfbfd;border:1px solid var(--line);border-radius:16px;padding:14px}
+.qa{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.qa .in{padding:7px 10px;font-size:13.5px;flex:1;min-width:120px}.qa select.in{flex:0 0 auto;width:auto}
+.sug{display:flex;gap:6px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}.sug:last-child{border:0}
+.sug span{flex:1}.sug .btn{min-height:26px;padding:2px 8px;font-size:12px}
+.bucket{margin-bottom:22px}.bucket>h3{font:700 17px Outfit;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.trow{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:var(--sh);margin-bottom:8px;border-left:5px solid var(--c)}
+.trow.d span.tx{text-decoration:line-through;color:var(--mut)}
+.trow .tx{flex:1;font-weight:600;font-size:14.5px}.trow .src{font-size:12px;color:color-mix(in srgb,var(--c) 70%,#000);background:color-mix(in srgb,var(--c) 12%,#fff);padding:2px 8px;border-radius:20px;cursor:pointer;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.trow input[type=checkbox]{width:19px;height:19px;accent-color:var(--c)}
+.addbar{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:14px;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+.addbar .in{width:auto;flex:1;min-width:150px}
+.help{background:#eef2ff;border-radius:16px;padding:12px 16px;font-size:14px;margin-bottom:18px;color:#3f3d8f}
 .masonry{columns:3 300px;column-gap:16px}.masonry>*{break-inside:avoid;margin-bottom:16px}
 .quote{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:16px 22px;margin-bottom:18px;border-left:5px solid var(--amb)}
 .banner{display:block;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin-bottom:20px}.banner img{width:100%;display:block}
@@ -227,6 +259,26 @@ const PRIO=['Haute','Moyenne','Basse'];
 const RAYONS=['Fruits & légumes','Frais','Épicerie','Boissons','Surgelés','Hygiène','Entretien','Bébé','Autre'];
 const THEMES={'Santé & bien-être':'#e4577a','Foi & spiritualité':'#8b5cf6','Famille & enfants':'#f59e0b','Finances':'#10b981','Carrière & savoir':'#3b82f6','Maison & confort':'#f97316','Voyages':'#06b6d4','Développement personnel':'#6366f1','Relations & impact':'#d946ef'};
 const thc=t=>THEMES[t]||'#94a3b8';
+const THI={'Santé & bien-être':'💗','Foi & spiritualité':'🕌','Famille & enfants':'👨‍👩‍👧‍👦','Finances':'💰','Carrière & savoir':'🎓','Maison & confort':'🏡','Voyages':'✈️','Développement personnel':'🌱','Relations & impact':'🤲'};
+const thi=t=>THI[t]||'✨';
+const SUG={
+v17:['Afficher la vision board dans le salon','Une phrase de gratitude chacun au dîner du vendredi','Choisir un mot-clé de la famille pour 2027','Faire une photo de famille chaque trimestre'],
+v01:['Créer un dossier médical partagé (Documents)','Boîte à joie : petits cadeaux après chaque soin','Rejoindre une association de parents','Agenda des RDV visible par toute la famille','Préparer un sac « hôpital » toujours prêt'],
+v02:['Application de rappel des prières pour toute la famille','Apprendre une sourate courte par mois avec les enfants','Coin prière décoré à la maison','Lecture de sira le dimanche','Défi Ramadan en famille (tableau de points)'],
+v03:['Rituel lecture du soir 15 min','Atelier cuisine ou bricolage le samedi','Sortie médiathèque 2 fois par mois','Cahier de réussites de Yanis et Yasmine','Cahier d\'exercices maternelle pour Yanis'],
+v04:['Marche en famille après le dîner','Batch cooking du dimanche','Bouteille d\'eau personnelle pour chacun','Un jour sans écran par semaine','Rendez-vous dentiste et ophtalmo annuels'],
+v05:['Tableau Pinterest des styles de maison','Simulation de prêt / épargne dédiée','Liste des quartiers à visiter','Contacts de confiance sur place (famille, notaire)'],
+v06:['Défi « 52 semaines » d\'épargne','Revue des abonnements inutiles','Enveloppes budgétaires (courses, loisirs)','Compteur 70 000 € affiché sur le frigo','Vendre ce qui ne sert plus'],
+v07:['Tableau des crédits avec date de fin','Fêter chaque crédit soldé','Aucun nouvel achat à crédit','Renégocier l\'assurance emprunteur'],
+v08:['Bilan de compétences','Réseau : un café pro par mois','Projet secondaire (freelance)','Portfolio des réalisations'],
+v09:['Cagnotte voyages visible dans l\'app','Carte du monde à gratter pour les enfants','Préparer l\'Omra avec des cours','Comparer les prix hors saison'],
+v10:['Liste « achats confort » priorisée','Attendre les soldes pour le gros équipement','Comparer voiture neuve / occasion récente','Garder un fonds entretien voiture'],
+v11:['Journal de bord quotidien (5 min)','Méthode des 3 priorités par jour','Club lecture à deux (Hamza et Ghizlane)','Podcast pendant les trajets'],
+v12:['Certification en ligne (Coursera, OpenClassrooms)','Arabe : 15 min par jour en famille','Échange de compétences avec des amis'],
+v13:['Cercle de tafsir mensuel','Journal de gratitude','Retraite i\'tikaf les 10 dernières nuits','Écouter une conférence par semaine'],
+v14:['Tirelire sadaqa des enfants','Bénévolat en famille une fois par trimestre','Parrainer un orphelin','Repas offert à un voisin'],
+v15:['Soirée jeux avec des amis','Groupe WhatsApp famille avec nouvelles hebdo','Liste des anniversaires des proches','Pique-nique d\'été avec les cousins'],
+v16:['Tracker d\'habitudes affiché','Réveil à heure fixe','Préparer la veille (vêtements, sacs)','Bilan du dimanche soir : 3 victoires']};
 const COLS=['membres','vision','projets','achats','courses','voyages','activites','documents','evenements','reunions','idees','rituels'];
 let DB=Object.fromEntries(COLS.map(c=>[c,[]])),DBX=null,AS=null,DL=null,UID=null,ME=null;
 try{const l=JSON.parse(localStorage.getItem(KEY));if(l)COLS.forEach(c=>DB[c]=l[c]||[]);ME=localStorage.getItem(KEY+'-me')||null}catch(e){}
@@ -255,7 +307,7 @@ const S=(k,l,t='text',o={})=>({k,l,t,...o});
 const M={
   dashboard:{ic:'🏠',t:'Accueil',g:'Vision'},
   vision:{ic:'✨',t:'Vision Board',g:'Vision',one:'objectif',f:[S('titre','Objectif','text',{w:1,req:1}),S('theme','Thème','select',{o:Object.keys(THEMES)}),S('sousTitre','Sous-titre'),S('points','Ce que nous voulons (aspirations)','sub',{w:1,sf:[['text','Aspiration']]}),S('actions','Plan d\'action : sous-tâches','sub',{w:1,sf:[['text','Action'],['qui','','who'],['date','','date']]}),S('echeance','Échéance','date'),S('progression','Progression (%) si aucune case','range'),S('personnes','Personnes','people',{w:1}),S('description','Dou\'a / intention','textarea',{w:1}),S('image','Image d\'inspiration','image',{w:1})]},
-  plan:{ic:'🧭',t:'Plan d\'action',g:'Vision'},
+  plan:{ic:'✅',t:'Tâches',g:'Vision'},
   organisation:{ic:'🗓️',t:'Organisation',g:'Vision',one:'rituel',st:'rituels',f:[S('titre','Rituel / routine','text',{w:1,req:1}),S('frequence','Fréquence','select',{o:['Quotidien','Hebdomadaire','Mensuel','Trimestriel','Annuel']}),S('quand','Quand (jour, heure)'),S('personnes','Responsables','people',{w:1}),S('points','Déroulé / checklist','sub',{w:1,sf:[['text','Étape']]}),S('description','Pourquoi','textarea',{w:1})]},
   reunions:{ic:'🤝',t:'Réunions',g:'Ensemble',one:'réunion',f:[S('titre','Réunion','text',{w:1,req:1}),S('date','Date','date',{req:1}),S('heure','Heure','time'),S('lieu','Lieu / format'),S('type','Type','select',{o:['Hebdo famille','Bilan mensuel','Budget','Vision trimestrielle','Projet','Autre']}),S('personnes','Participants','people',{w:1}),S('ordre','Ordre du jour','sub',{w:1,sf:[['text','Point']]}),S('cr','Compte rendu','textarea',{w:1,rows:7}),S('decisions','Décisions & actions','sub',{w:1,sf:[['text','Décision / action'],['qui','','who'],['date','','date']]})]},
   idees:{ic:'💡',t:'Idées',g:'Ensemble',one:'idée',f:[S('texte','Idée','textarea',{w:1,req:1}),S('theme','Thème','select',{o:['Libre',...Object.keys(THEMES)]}),S('statut','Statut','select',{o:['Nouvelle','À discuter','Adoptée','En cours','Réalisée','Écartée']})]},
@@ -312,7 +364,7 @@ dashboard(){
   const t=today(),w=iso(addD(new Date(),14)),m=mem(ME);
   const up=events().filter(e=>e.date>=t&&e.date<=w).slice(0,8);
   const nextR=DB.reunions.filter(r=>r.date>=t).sort((a,b)=>a.date.localeCompare(b.date))[0];
-  const A=allActions().filter(a=>!a.done);const mine=A.filter(a=>ME&&a.qui===ME).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')).slice(0,6);
+  const A=allActions().filter(a=>!a.done);const srt=(a,b)=>(a.date||'9').localeCompare(b.date||'9');let mine=A.filter(a=>ME&&a.qui===ME).sort(srt).slice(0,6);if(!mine.length)mine=A.sort(srt).slice(0,6);
   const th=Object.keys(THEMES).map(k=>{const L=DB.vision.filter(v=>v.theme===k);return [k,L.length?Math.round(L.reduce((s,v)=>s+vprog(v),0)/L.length):null]}).filter(x=>x[1]!==null);
   const h=new Date().getHours();
   return `<div class="head" style="margin-bottom:12px"><button class="btn burger" data-act="menu">☰</button><div class="sp"></div><button class="btn" data-act="print">🖨️ Imprimer</button>${meChip()}</div>
@@ -325,7 +377,7 @@ dashboard(){
     <div class="kpi" style="--k:#dcfce7"><span>Courses restantes</span><b>${DB.courses.filter(c=>!c.fait).length}</b><span>${DB.achats.filter(a=>a.statut!=='Acheté').length} achats à faire</span></div>
   </div>
   <div class="two">
-    <div class="card"><p class="sec-t">🧭 ${m?'Mes prochaines actions':'Mes actions'}</p>${mine.length?`<ul class="tasks">${mine.map(actRow).join('')}</ul>`:`<p style="color:var(--mut)">${m?'Rien d\'assigné pour le moment.':'Cliquez sur « Qui êtes-vous ? » en haut à droite pour voir vos actions.'}</p>`}<button class="btn s" data-act="go" data-v="plan">Tout le plan d'action →</button></div>
+    <div class="card"><p class="sec-t">🧭 ${m?'Mes prochaines actions':'Mes actions'}</p>${mine.length?`<ul class="tasks">${mine.map(actRow).join('')}</ul>`:`<p style="color:var(--mut)">${m?'Rien d\'assigné pour le moment.':'Cliquez sur « Qui êtes-vous ? » en haut à droite pour voir vos actions.'}</p>`}<button class="btn s" data-act="go" data-v="plan">Toutes les tâches →</button></div>
     <div class="card"><p class="sec-t">🤝 Prochaine réunion</p>${nextR?`<div class="meet"><div class="date-b"><b>${new Date(nextR.date+'T00:00').getDate()}</b><small>${new Date(nextR.date+'T00:00').toLocaleDateString('fr-FR',{month:'short'})}</small></div><div><b>${esc(nextR.titre)}</b><div class="meta">${nextR.heure?'🕒 '+esc(nextR.heure):''} ${nextR.lieu?'· '+esc(nextR.lieu):''} ${avs(nextR.personnes)}</div><ul class="tasks">${(nextR.ordre||[]).slice(0,5).map(o=>`<li>• <span>${esc(o.text)}</span></li>`).join('')}</ul><button class="btn s" data-act="edit" data-m="reunions" data-id="${esc(nextR.id)}">Préparer / CR</button></div></div>`:`<p style="color:var(--mut)">Aucune réunion prévue.</p><button class="btn s i" data-act="newMeet">Planifier</button>`}</div>
   </div>
   <div class="two">
@@ -335,14 +387,19 @@ dashboard(){
   <div class="card"><p class="sec-t">💡 Dernières idées</p>${DB.idees.slice().sort((a,b)=>(b.cree||'').localeCompare(a.cree||'')).slice(0,4).map(i=>`<div class="row" style="flex-wrap:wrap"><div style="flex:1;min-width:180px">${esc(i.texte)}</div>${byWho(i.par)}${tag(i.statut)}</div>`).join('')||'<p style="color:var(--mut)">Aucune idée encore.</p>'}</div>`;
 },
 vision(){const l=apply(DB.vision,'theme').sort((x,y)=>(x.ordre??99)-(y.ordre??99));
-  return head('Notre vision, notre destin','Planifier · Agir · Persévérer · Remercier',addBtn('vision'))+`<div class="quote">« Et quiconque place sa confiance en Allah, Allah lui suffit. » <small style="color:var(--mut)">(Sourate At-Talâq, 65:3)</small></div><a class="banner" href="vision.webp" target="_blank" rel="noopener"><img src="vision.webp" alt="Vision board familial"></a>`+toolbar(Object.keys(THEMES),THEMES)+(l.length?`<div class="masonry">${l.map(visCard).join('')}</div>`:empty('vision'))},
+  return head('Notre vision, notre destin','Planifier · Agir · Persévérer · Remercier',addBtn('vision'))+`<div class="quote">« Et quiconque place sa confiance en Allah, Allah lui suffit. » <small style="color:var(--mut)">(Sourate At-Talâq, 65:3)</small></div><a class="banner" href="vision.webp" target="_blank" rel="noopener"><img src="vision.webp" alt="Vision board familial"></a>`+toolbar(Object.keys(THEMES),THEMES)+`<div class="help">👆 Cliquez sur un objectif pour voir ses actions, cocher ce qui est fait et piocher dans les idées.</div>`+(l.length?`<div class="vgrid">${l.map(visCard).join('')}</div>`:empty('vision'))},
 plan(){
-  const mems=DB.membres;let L=allActions();
-  if(filt==='Sans responsable')L=L.filter(a=>!a.qui);else if(filt==='En retard')L=L.filter(a=>isLate(a.date,a.done));else{const m=mems.find(x=>x.nom===filt);if(m)L=L.filter(a=>a.qui===m.id)}
-  if(!showDone)L=L.filter(a=>!a.done);if(q)L=L.filter(a=>(a.text+a.from).toLowerCase().includes(q.toLowerCase()));
-  const g={};L.forEach(a=>(g[a.from]??=[]).push(a));
-  return head('Plan d\'action','Les sous-tâches de chaque rubrique, des réunions et des projets',`<button class="chip ${showDone?'on':''}" data-act="showDone">${showDone?'✓ ':''}Afficher terminées</button>`)+toolbar([...mems.map(m=>m.nom),'Sans responsable','En retard'])+
-  (L.length?`<div class="masonry">${Object.entries(g).map(([k,a])=>`<div class="card" style="border-top:5px solid ${a[0].c}"><p class="sec-t" style="font-size:16px">${esc(k)}</p><ul class="tasks">${a.sort((x,y)=>(x.date||'9').localeCompare(y.date||'9')).map(actRow).join('')}</ul></div>`).join('')}</div>`:'<div class="empty">Aucune action ici. 🎉</div>')},
+  const mems=DB.membres,t=today(),w=iso(addD(new Date(),7)),mo=iso(addD(new Date(),31));let L=allActions();
+  if(filt==='Moi'&&ME)L=L.filter(a=>a.qui===ME);else if(filt==='Sans responsable')L=L.filter(a=>!a.qui);else{const m=mems.find(x=>x.nom===filt);if(m)L=L.filter(a=>a.qui===m.id)}
+  if(q)L=L.filter(a=>(a.text+a.from).toLowerCase().includes(q.toLowerCase()));
+  const open=L.filter(a=>!a.done),B=[['⚠️ En retard',open.filter(a=>a.date&&a.date<t)],['🔥 Cette semaine',open.filter(a=>a.date>=t&&a.date<=w)],['📆 Ce mois-ci',open.filter(a=>a.date>w&&a.date<=mo)],['🗓️ Plus tard',open.filter(a=>a.date>mo)],['💭 Sans date (à planifier)',open.filter(a=>!a.date)]];
+  if(showDone)B.push(['✅ Terminées',L.filter(a=>a.done)]);
+  const row=a=>`<div class="trow ${a.done?'d':''}" style="--c:${a.c}"><input type="checkbox" ${a.done?'checked':''} data-act="tick" data-m="${a.src}" data-f="${a.f}" data-id="${esc(a.id)}" data-i="${a.i}"><span class="tx">${esc(a.text)}</span><span class="src" ${a.src==='vision'?`data-act="obj" data-id="${esc(a.id)}"`:''} title="${esc(a.from)}">${a.src==='vision'?thi(DB.vision.find(v=>v.id===a.id)?.theme)+' ':''}${esc(a.from)}</span>${a.qui&&mem(a.qui)?av(mem(a.qui),26):'<span class="sm">—</span>'}<span class="sm ${isLate(a.date,a.done)?'late':''}" style="min-width:52px;text-align:right">${a.date?fds(a.date):''}</span></div>`;
+  const objs=DB.vision.slice().sort((x,y)=>(x.ordre??99)-(y.ordre??99));
+  return head('Tâches','Toutes les actions de la famille, rangées par urgence',`<button class="chip ${showDone?'on':''}" data-act="showDone">${showDone?'✓ ':''}Voir terminées</button>`)+
+  `<form class="addbar" id="tadd"><b>➕</b><input class="in" name="t" placeholder="Nouvelle tâche (ex : appeler le notaire)" required><select class="in" name="o" style="max-width:240px">${objs.map(v=>`<option value="${v.id}">${thi(v.theme)} ${esc(v.titre)}</option>`).join('')}</select><select class="in" name="qui"><option value="">Qui ?</option>${mems.map(m=>`<option value="${m.id}" ${m.id===ME?'selected':''}>${esc(m.nom)}</option>`).join('')}</select><input class="in" type="date" name="d" style="flex:0"><button class="btn p">Ajouter</button></form>`+
+  toolbar([...(ME?['Moi']:[]),...mems.map(m=>m.nom),'Sans responsable'])+
+  (L.length?B.filter(x=>x[1].length).map(([h,a])=>`<div class="bucket"><h3>${h} <span class="tag">${a.length}</span></h3>${a.sort((x,y)=>(x.date||'9').localeCompare(y.date||'9')).map(row).join('')}</div>`).join(''):'<div class="empty">Aucune tâche ici. 🎉<br><br>Ajoutez-en une avec la barre ci-dessus, ou ouvrez un objectif du Vision Board.</div>')},
 organisation(){
   const mems=DB.membres,A=allActions().filter(a=>!a.done),FR=['Quotidien','Hebdomadaire','Mensuel','Trimestriel','Annuel'];
   return head('Notre organisation','Rituels, routines et qui fait quoi',addBtn('organisation'))+
@@ -376,8 +433,27 @@ documents(){const l=apply(DB.documents,'categorie');const t=today();return head(
 membres(){return head('Notre foyer','Les membres et leurs comptes',addBtn('membres'))+(DB.membres.length?`<div class="grid">${DB.membres.map(m=>{const tk=allActions().filter(t=>t.qui===m.id&&!t.done);return `<div class="card">${acts('membres',m.id)}<div style="display:flex;gap:12px;align-items:center">${av(m,52)}<div><h3 style="margin:0">${esc(m.nom)}</h3><span class="tag">${esc(m.role||'')}</span> ${m.id===ME?'<span class="tag t-ok">C\'est moi</span>':''}</div></div><div class="meta" style="margin-top:12px">${m.naissance?'🎂 '+fd(m.naissance)+' · ':''}${tk.length} action(s) ouverte(s) · ${DB.idees.filter(i=>i.par===m.id).length} idée(s)</div>${tk.length?`<ul class="tasks">${tk.slice(0,5).map(actRow).join('')}</ul>`:''}</div>`}).join('')}</div>`:empty('membres'))+`<p style="color:var(--mut);margin-top:18px;font-size:13.5px">Connexion : chaque personne ouvre la page avec son propre compte Claude (Partager → rôle Contributeur), puis clique une fois sur « Qui êtes-vous ? ». Ses idées, réunions et éléments créés sont ensuite signés de son nom.</p>`}
 };
 function furl(f){return f?(f.id?signed(f.id):safeUrl(f.data)):''}
-function visCard(v){const c=thc(v.theme),pr=vprog(v),im=safeUrl(v.image),ac=v.actions||[];
-  return `<div class="vc" style="--c:${c}">${acts('vision',v.id)}<span class="th">● ${esc(v.theme||'Sans thème')}</span><h3>${esc(v.titre)}</h3>${v.sousTitre?`<p class="st">${esc(v.sousTitre)}</p>`:''}${im?`<img src="${esc(im)}" alt="">`:''}${(v.points||[]).length?`<ul>${v.points.map((t,i)=>`<li class="${t.done?'d':''}"><input type="checkbox" ${t.done?'checked':''} data-act="tick" data-m="vision" data-f="points" data-id="${esc(v.id)}" data-i="${i}"><span>${esc(t.text)}</span></li>`).join('')}</ul>`:''}<div class="bar"><i style="width:${pr}%"></i></div><div class="meta" style="justify-content:space-between"><span>${pr}% ${v.echeance?'· 🎯 '+fd(v.echeance):''}</span>${avs(v.personnes)}</div>${ac.length?`<details><summary>Plan d'action <span class="sm">${ac.filter(a=>a.done).length}/${ac.length}</span></summary><ul>${ac.map((a,i)=>actRow({...a,src:'vision',f:'actions',id:v.id,i})).join('')}</ul></details>`:''}${v.description?`<div class="dua">${esc(v.description)}</div>`:''}</div>`}
+function nextAct(v){return (v.actions||[]).filter(a=>!a.done).sort((x,y)=>(x.date||'9').localeCompare(y.date||'9'))[0]}
+function visCard(v){const c=thc(v.theme),pr=vprog(v),ac=v.actions||[],P=v.points||[],n=nextAct(v);
+  return `<div class="ov" style="--c:${c}" data-act="obj" data-id="${esc(v.id)}"><div class="top"><div class="emo">${thi(v.theme)}</div><div style="flex:1;min-width:0"><small>${esc(v.theme||'Sans thème')}</small><h3>${esc(v.titre)}</h3></div><div class="ring" style="--p:${pr}"><b>${pr}%</b></div></div>
+  <div class="bd">${v.sousTitre?`<p class="st">« ${esc(v.sousTitre)} »</p>`:''}<div class="pills">${P.slice(0,4).map(p=>`<span class="${p.done?'ok':''}">${p.done?'✓ ':''}${esc(p.text)}</span>`).join('')}${P.length>4?`<span>+${P.length-4}</span>`:''}</div>
+  ${n?`<div class="nxt">👉 <span style="flex:1"><b>Prochaine étape :</b> ${esc(n.text)}</span>${n.qui&&mem(n.qui)?av(mem(n.qui),22):''}${n.date?`<span class="sm ${isLate(n.date)?'late':''}">${fds(n.date)}</span>`:''}</div>`:ac.length?'<div class="nxt">🎉 Toutes les actions sont faites</div>':'<div class="nxt">➕ Ajoutez une première action</div>'}
+  <div class="ft"><span class="sm">✅ ${ac.filter(a=>a.done).length}/${ac.length} actions · 💡 ${(SUG[v.id]||[]).length+DB.idees.filter(i=>i.objectif===v.id).length} idées</span><span style="flex:1"></span>${avs(v.personnes)}<span style="font-weight:700;color:${c}">Ouvrir →</span></div></div></div>`}
+function objView(id){const v=DB.vision.find(x=>x.id===id);if(!v)return;const c=thc(v.theme),pr=vprog(v),ac=v.actions||[];
+  const ideas=DB.idees.filter(i=>i.objectif===id),used=new Set([...ac.map(a=>a.text),...ideas.map(i=>i.texte)]);
+  const who=`<select class="in" name="qui"><option value="">Qui ?</option>${DB.membres.map(m=>`<option value="${m.id}" ${m.id===ME?'selected':''}>${esc(m.nom)}</option>`).join('')}</select>`;
+  $('mbox').className='mbox wide';
+  $('mbox').innerHTML=`<div style="--c:${c}"><div class="oh"><div class="emo" style="font-size:34px;width:62px;height:62px;border-radius:18px;background:#fff;display:grid;place-items:center">${thi(v.theme)}</div><div style="flex:1"><small style="font-weight:700;color:${c};text-transform:uppercase;font-size:12px">${esc(v.theme||'')}</small><h2 style="margin:2px 0">${esc(v.titre)}</h2>${v.sousTitre?`<div style="color:var(--mut)">${esc(v.sousTitre)}</div>`:''}</div><div class="ring" style="--p:${pr};width:62px;height:62px"><b style="width:50px;height:50px;font-size:14px">${pr}%</b></div><button class="ic" data-act="edit" data-m="vision" data-id="${esc(id)}" title="Modifier">✏️</button><button class="ic" data-act="close" title="Fermer">✖</button></div>
+  <div class="ocols">
+   <div class="box"><h4>🎯 Ce que nous voulons</h4><ul class="tasks">${(v.points||[]).map((t,i)=>`<li class="${t.done?'d':''}"><input type="checkbox" ${t.done?'checked':''} data-act="otick" data-f="points" data-id="${esc(id)}" data-i="${i}"><span>${esc(t.text)}</span></li>`).join('')}</ul>${v.description?`<div class="dua" style="background:color-mix(in srgb,${c} 8%,#fff);border-radius:12px;padding:9px 12px;font-size:13px;font-style:italic">${esc(v.description)}</div>`:''}</div>
+   <div class="box"><h4>✅ Nos actions <span class="sm">${ac.filter(a=>a.done).length}/${ac.length}</span></h4><ul class="tasks">${ac.map((a,i)=>`<li class="${a.done?'d':''}"><input type="checkbox" ${a.done?'checked':''} data-act="otick" data-f="actions" data-id="${esc(id)}" data-i="${i}"><span style="flex:1">${esc(a.text)}</span>${a.qui&&mem(a.qui)?av(mem(a.qui),22):''}<span class="sm ${isLate(a.date,a.done)?'late':''}">${a.date?fds(a.date):''}</span><button class="ic" data-act="odel" data-id="${esc(id)}" data-i="${i}" title="Retirer" style="opacity:.5">✕</button></li>`).join('')||'<li style="color:var(--mut)">Aucune action. Ajoutez la première ci-dessous ou piochez dans les idées →</li>'}</ul>
+    <form class="qa" id="oadd" data-id="${esc(id)}"><input class="in" name="t" placeholder="Nouvelle action…" required>${who}<input class="in" type="date" name="d" style="flex:0 0 auto;width:auto"><button class="btn p s">Ajouter</button></form></div>
+   <div class="box"><h4>💡 Idées pour avancer</h4>${ideas.map(i=>`<div class="sug"><span>${esc(i.texte)}<br><small>${byWho(i.par)}</small></span><button class="btn s" data-act="i2a" data-id="${esc(id)}" data-t="${esc(i.texte)}" title="Transformer en action">➜ action</button></div>`).join('')}
+    ${(SUG[id]||[]).filter(t=>!used.has(t)).map(t=>`<div class="sug"><span>${esc(t)}</span><button class="btn s" data-act="i2a" data-id="${esc(id)}" data-t="${esc(t)}" title="Ajouter aux actions">➜ action</button></div>`).join('')}
+    <form class="qa" id="oidea" data-id="${esc(id)}"><input class="in" name="t" placeholder="Votre idée…" required><button class="btn s">💡 Proposer</button></form></div>
+  </div></div>`;
+  $('modal').classList.add('on');OPEN=id}
+let OPEN=null;
 
 let pending=false;
 function render(force){
@@ -409,7 +485,7 @@ function openForm(m,id,preset){
       case'sub':h=`<div class="sub" data-sub="${f.k}">${(v||[]).map(r=>subRow(f,r)).join('')}</div><button type="button" class="btn s" data-act="addsub" data-k="${f.k}" style="align-self:flex-start">+ Ajouter</button>`;break;
       default:h=`<input class="in" type="${f.t}" name="${f.k}" value="${esc(v)}" ${f.req?'required':''}>`;
     }return `<div class="f ${f.w?'w':''}"><label>${f.l}</label>${h}</div>`};
-  $('mbox').innerHTML=`<h2>${id?'Modifier':'Nouveau'} · ${M[m].one}</h2><form id="frm"><div class="fg">${M[m].f.map(fld).join('')}</div>${it.par?`<p class="meta">Créé par ${byWho(it.par)}${it.modifPar&&mem(it.modifPar)?' · modifié par '+esc(mem(it.modifPar).nom):''}</p>`:''}<div class="mfoot">${id?`<button type="button" class="btn d" data-act="del" data-m="${m}" data-id="${esc(id)}" style="margin-right:auto">Supprimer</button>`:''}<button type="button" class="btn" data-act="close">Annuler</button><button class="btn p">Enregistrer</button></div></form>`;
+  $('mbox').className='mbox';$('mbox').innerHTML=`<h2>${id?'Modifier':'Nouveau'} · ${M[m].one}</h2><form id="frm"><div class="fg">${M[m].f.map(fld).join('')}</div>${it.par?`<p class="meta">Créé par ${byWho(it.par)}${it.modifPar&&mem(it.modifPar)?' · modifié par '+esc(mem(it.modifPar).nom):''}</p>`:''}<div class="mfoot">${id?`<button type="button" class="btn d" data-act="del" data-m="${m}" data-id="${esc(id)}" style="margin-right:auto">Supprimer</button>`:''}<button type="button" class="btn" data-act="close">Annuler</button><button class="btn p">Enregistrer</button></div></form>`;
   $('modal').classList.add('on');setTimeout(()=>$('mbox').querySelector('input:not([type=checkbox]),textarea')?.focus(),60);
 }
 function subRow(f,r={}){return `<div class="sr"><input type="checkbox" data-sk="done" ${r.done?'checked':''} title="Fait">${f.sf.map(([k,l,t])=>t==='who'?`<select class="in" data-sk="qui" style="max-width:120px"><option value="">Qui ?</option>${DB.membres.map(p=>`<option value="${esc(p.id)}" ${r.qui===p.id?'selected':''}>${esc(p.nom)}</option>`).join('')}</select>`:`<input class="in" data-sk="${k}" type="${t||'text'}" placeholder="${l}" value="${esc(r[k]||'')}" ${t?'style="max-width:150px"':''}>`).join('')}<button type="button" class="ic" data-act="rmsub">✕</button></div>`}
@@ -425,20 +501,20 @@ function submit(e){
   const L=DB[store(m)];if(id){const i=L.findIndex(x=>x.id===id);if(i>=0)L[i]=it}else{it.id=uid();L.push(it)}
   put(store(m),it);close();render(true);toast('Enregistré ✓');
 }
-const close=()=>$('modal').classList.remove('on');
+const close=()=>{$('modal').classList.remove('on');OPEN=null};
 function readImg(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)}
 function nextSunday(){const d=new Date();d.setDate(d.getDate()+((7-d.getDay())%7||7));return iso(d)}
 function newMeet(date){const disc=DB.idees.filter(i=>i.statut==='À discuter').map(i=>({text:'Idée : '+i.texte.slice(0,80)}));
   openForm('reunions',null,{titre:'Réunion de famille',date:typeof date==='string'?date:nextSunday(),heure:'20:30',lieu:'Salon',type:'Hebdo famille',personnes:DB.membres.filter(m=>m.role==='Parent').map(m=>m.id),
   ordre:[{text:'Bismillah et gratitude : 3 choses positives de la semaine'},{text:'Santé de Yanis : nouvelles, rendez-vous, besoins'},{text:'Bilan des actions de la semaine passée'},{text:'Vision board : un thème à faire avancer'},{text:'Budget : dépenses, épargne, crédits'},{text:'Planning de la semaine : rendez-vous, école, courses'},...disc,{text:'Dou\'a de clôture'}]})}
 function whoAmI(){
-  $('mbox').innerHTML=`<h2>Qui êtes-vous ?</h2><p style="color:var(--mut);margin-top:-8px">Vos idées, réunions et éléments créés seront signés de votre nom${UID?' (mémorisé pour votre compte)':' (mémorisé sur cet appareil)'}.</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${DB.membres.map(m=>`<button class="card" data-act="iam" data-id="${esc(m.id)}" style="border:2px solid ${m.id===ME?esc(m.couleur):'transparent'};cursor:pointer;text-align:center;font:inherit">${av(m,48)}<div style="font-weight:700;margin-top:8px">${esc(m.nom)}</div></button>`).join('')||'<p>Ajoutez d\'abord des membres dans « Foyer ».</p>'}</div><div class="mfoot"><button class="btn" data-act="close">Fermer</button></div>`;
+  $('mbox').className='mbox';$('mbox').innerHTML=`<h2>Qui êtes-vous ?</h2><p style="color:var(--mut);margin-top:-8px">Vos idées, réunions et éléments créés seront signés de votre nom${UID?' (mémorisé pour votre compte)':' (mémorisé sur cet appareil)'}.</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${DB.membres.map(m=>`<button class="card" data-act="iam" data-id="${esc(m.id)}" style="border:2px solid ${m.id===ME?esc(m.couleur):'transparent'};cursor:pointer;text-align:center;font:inherit">${av(m,48)}<div style="font-weight:700;margin-top:8px">${esc(m.nom)}</div></button>`).join('')||'<p>Ajoutez d\'abord des membres dans « Foyer ».</p>'}</div><div class="mfoot"><button class="btn" data-act="close">Fermer</button></div>`;
   $('modal').classList.add('on')}
 
 function printDlg(){
   const t=new Date(),a=iso(t),b=iso(addD(t,30));
   const secs=[['agenda','📅 Agenda'],['plan','🧭 Plan d\'action'],['reunions','🤝 Réunions & CR'],['idees','💡 Idées'],['projets','📁 Projets'],['activites','🎈 Activités'],['voyages','✈️ Voyages'],['achats','🛍️ Achats'],['courses','🛒 Courses'],['vision','✨ Vision'],['documents','📄 Documents'],['budget','💶 Budget']];
-  $('mbox').innerHTML=`<h2>🖨️ Imprimer</h2><form id="pfrm"><div class="fg"><div class="f"><label>Du</label><input class="in" type="date" name="a" value="${a}"></div><div class="f"><label>Au</label><input class="in" type="date" name="b" value="${b}"></div>
+  $('mbox').className='mbox';$('mbox').innerHTML=`<h2>🖨️ Imprimer</h2><form id="pfrm"><div class="fg"><div class="f"><label>Du</label><input class="in" type="date" name="a" value="${a}"></div><div class="f"><label>Au</label><input class="in" type="date" name="b" value="${b}"></div>
   <div class="f w"><label>Raccourcis</label><div class="toolbar" style="margin:0">${[['Cette semaine',7],['Ce mois',30],['3 mois',90],['Cette année',365]].map(([l,n])=>`<button type="button" class="chip" data-act="prange" data-v="${n}">${l}</button>`).join('')}</div></div>
   <div class="f w"><label>Sections</label><div class="people">${secs.map(([k,l])=>`<label><input type="checkbox" name="s" value="${k}" ${['documents','budget','vision'].includes(k)?'':'checked'}>${l}</label>`).join('')}</div></div>
   <div class="f w"><label>Personne</label><select class="in" name="p"><option value="">Tout le foyer</option>${DB.membres.map(m=>`<option value="${esc(m.id)}">${esc(m.nom)}</option>`).join('')}</select></div></div>
@@ -480,6 +556,11 @@ document.addEventListener('click',e=>{
     new(){openForm(d.m)},edit(){openForm(d.m,d.id)},
     async del(){if(await ask('Supprimer cet élément ?')){DB[store(d.m)]=L.filter(x=>x.id!==d.id);rm(store(d.m),d.id);close();render(true)}},
     close,
+    obj(){objView(d.id)},
+    otick(){const v=DB.vision.find(x=>x.id===d.id);v[d.f][d.i].done=el.checked;put('vision',v);objView(v.id);render(true)},
+    async odel(){const v=DB.vision.find(x=>x.id===d.id);if(!await ask('Retirer cette action ?')){objView(v.id);return}v.actions.splice(+d.i,1);put('vision',v);objView(v.id);render(true)},
+    i2a(){const v=DB.vision.find(x=>x.id===d.id);(v.actions??=[]).push({text:d.t,qui:ME||'',date:''});put('vision',v);toast('Ajoutée aux actions ✅');objView(v.id);render(true)},
+    tadd(){},
     filt(){filt=d.v;render(true)},
     showDone(){showDone=!showDone;render(true)},
     tick(){const it=L.find(x=>x.id===d.id);if(!it||!it[d.f]||!it[d.f][d.i])return;it[d.f][d.i].done=el.checked;put(store(d.m),it);render(true)},
@@ -488,7 +569,7 @@ document.addEventListener('click',e=>{
     clearDone(){DB.courses.filter(c=>c.fait).forEach(c=>rm('courses',c.id));DB.courses=DB.courses.filter(c=>!c.fait);render(true)},
     like(){if(!ME){whoAmI();return}const it=DB.idees.find(x=>x.id===d.id);const l=it.likes||[];it.likes=l.includes(ME)?l.filter(x=>x!==ME):[...l,ME];put('idees',it);render(true)},
     cal(){if(+d.v)calD.setMonth(calD.getMonth()+ +d.v);else{calD=new Date();calD.setDate(1)}anim=true;render(true)},
-    day(){const E=events().filter(x=>x.date===d.d);$('mbox').innerHTML=`<h2>${new Date(d.d+'T00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</h2>${E.map(x=>`<div class="row"><span class="dot" style="background:${x.color}"></span><div style="flex:1">${esc(x.title)}</div>${x.eid?`<button class="ic" data-act="edit" data-m="calendrier" data-id="${esc(x.eid)}">✏️</button>`:`<button class="btn s" data-act="go" data-v="${x.mod}">Ouvrir</button>`}</div>`).join('')||'<p style="color:var(--mut)">Aucun événement.</p>'}<div class="mfoot"><button class="btn" data-act="close">Fermer</button><button class="btn i" data-act="meetOn" data-d="${d.d}">🤝 Réunion</button><button class="btn p" data-act="newOn" data-d="${d.d}">+ Événement</button></div>`;$('modal').classList.add('on')},
+    day(){const E=events().filter(x=>x.date===d.d);$('mbox').className='mbox';$('mbox').innerHTML=`<h2>${new Date(d.d+'T00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</h2>${E.map(x=>`<div class="row"><span class="dot" style="background:${x.color}"></span><div style="flex:1">${esc(x.title)}</div>${x.eid?`<button class="ic" data-act="edit" data-m="calendrier" data-id="${esc(x.eid)}">✏️</button>`:`<button class="btn s" data-act="go" data-v="${x.mod}">Ouvrir</button>`}</div>`).join('')||'<p style="color:var(--mut)">Aucun événement.</p>'}<div class="mfoot"><button class="btn" data-act="close">Fermer</button><button class="btn i" data-act="meetOn" data-d="${d.d}">🤝 Réunion</button><button class="btn p" data-act="newOn" data-d="${d.d}">+ Événement</button></div>`;$('modal').classList.add('on')},
     newOn(){openForm('calendrier',null,{date:d.d})},
     meetOn(){newMeet(d.d)},
     newMeet(){newMeet()},
@@ -510,6 +591,11 @@ document.addEventListener('submit',e=>{
   else if(f.id==='ideaF'){e.preventDefault();const t=f.t.value.trim();if(!t)return;const it={id:uid(),texte:t,theme:f.th.value,statut:'Nouvelle',likes:[],comments:[]};DB.idees.push(it);put('idees',it);f.t.value='';f.t.blur();anim=true;render(true);toast('Idée publiée 💡')}
   else if(f.dataset.com){e.preventDefault();const t=f.c.value.trim();if(!t)return;const it=DB.idees.find(x=>x.id===f.dataset.com);it.comments=[...(it.comments||[]),{text:t,par:ME||'',date:today()}];f.c.value='';f.c.blur();put('idees',it);render(true)}
 });
+document.addEventListener('submit',e=>{const f=e.target;if(f.id==='tadd'){e.preventDefault();const v=DB.vision.find(x=>x.id===f.o.value);if(!v)return;(v.actions??=[]).push({text:f.t.value.trim(),qui:f.qui.value,date:f.d.value});put('vision',v);toast('Tâche ajoutée ✅');render(true);return}
+  if(f.id!=='oadd'&&f.id!=='oidea')return;e.preventDefault();const v=DB.vision.find(x=>x.id===f.dataset.id);const t=f.t.value.trim();if(!t||!v)return;
+  if(f.id==='oadd'){(v.actions??=[]).push({text:t,qui:f.qui.value,date:f.d.value});put('vision',v);toast('Action ajoutée ✅')}
+  else{const it={id:uid(),texte:t,theme:v.theme,statut:'Nouvelle',objectif:v.id};DB.idees.push(it);put('idees',it);toast('Idée proposée 💡')}
+  objView(v.id);render(true)},true);
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;render(true)}});
 document.addEventListener('change',e=>{
   const t=e.target;

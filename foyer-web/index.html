@@ -101,6 +101,7 @@ textarea.in{resize:vertical}
 .er input,.er select{border:1px solid transparent;border-radius:8px;padding:5px 6px;font-size:13.5px;background:transparent;min-width:0}.er input:hover,.er select:hover,.er input:focus,.er select:focus{border-color:var(--line);background:#fff;outline:none}
 .er input[type=checkbox]{width:18px;height:18px;accent-color:var(--c)}.er.d .et{text-decoration:line-through;color:var(--mut)}.er .late{color:var(--bad)}
 .er .et{font-weight:600;resize:none;field-sizing:content;font:inherit;font-size:13.5px;line-height:1.35;border:1px solid transparent;border-radius:8px;padding:5px 6px;background:transparent;min-width:0;width:100%}.er .et:hover,.er .et:focus{border-color:var(--line);background:#fff;outline:none}.er .m2{grid-column:2;display:flex;gap:6px;flex-wrap:wrap}.er .m2 select,.er .m2 input{font-size:12.5px;color:var(--mut)}
+.vgrid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
 .ov{--c:#94a3b8;background:#fff;border-radius:20px;box-shadow:var(--sh);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;border:1px solid color-mix(in srgb,var(--c) 22%,#fff)}
 .ov:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
@@ -220,7 +221,16 @@ table.t td{padding:9px 8px;border-bottom:1px solid var(--line)}
   .app,.modal,#dlg,#toast{display:none!important}
   #print{display:block}
 }
-</style>
+@media(max-width:700px){
+.trow{flex-wrap:wrap;gap:6px 10px;padding:10px 12px}.trow .tx{flex:1 1 calc(100% - 40px);order:1}.trow input[type=checkbox]{order:0}.trow .src{order:2;margin-left:29px;max-width:60%}.trow .av,.trow>.sm{order:3}
+.oh{flex-wrap:wrap;padding:16px;gap:10px}.oh h2{font-size:21px}.oh>div:nth-child(2){flex:1 1 60%;min-width:0}.oh .emo{width:48px!important;height:48px!important;font-size:26px!important}
+.ocols{padding:14px;gap:12px}.modal{padding:10px 6px}.modal .mbox.wide{border-radius:18px}
+.addbar .in,.addbar select{flex:1 1 100%;max-width:none!important}.addbar .btn{width:100%;justify-content:center}
+.qa .in,.qa select.in{flex:1 1 100%;width:100%}.qa .btn{flex:1}
+main{padding:14px 12px 60px}.ov .top{padding:14px}.ov .bd{padding:12px 14px 14px}
+.kpi b{font-size:26px}.hero{padding:20px}
+}
+@media(min-width:1500px){main{max-width:1500px}</style>
 <script>const PCSS=`body{font-family:"Plus Jakarta Sans",Segoe UI,sans-serif;max-width:900px;margin:24px auto;padding:0 18px;color:#241f33;font-size:11.5pt}
 @page{size:A4;margin:14mm}
 .pr-cover{border-bottom:3px solid #e4577a;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end}

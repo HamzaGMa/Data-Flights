@@ -429,7 +429,7 @@ page("Lila : je remets dans l'ordre et je raconte", "Découpe les 4 images, reme
      svg(700, 650, b), "Mobiliser le langage : comprendre un récit", "📖")
 
 import json
-(OUT / "scenes.json").write_text(json.dumps({"nino": [s1, s2, s3, s4], "lila": LILA}), encoding="utf-8")
+
 
 # ---------- programme ----------
 prog = """<section class="pg prog"><div class="cover"><div class="cv-t">Cahier de Yanis</div><div class="cv-s">Moyenne section · Programme d'apprentissage à la maison</div></div>
@@ -439,14 +439,14 @@ prog = """<section class="pg prog"><div class="cover"><div class="cv-t">Cahier d
 <tr><td>🔷 Explorer formes, grandeurs et suites organisées</td><td>Nommer rond, carré, triangle, rectangle ; trier et reconnaître une forme quelle que soit sa taille ; continuer un algorithme de 2 puis 3 éléments.</td><td>2, 3, 6, 7</td></tr>
 <tr><td>🎨 Activités artistiques</td><td>Nommer les couleurs ; découvrir les mélanges (secondaires) ; colorier en respectant les contours.</td><td>4, 5</td></tr>
 <tr><td>✏️ Graphisme, écriture</td><td>Tenir le crayon (pince) ; tracer les chiffres 1 à 5 dans le bon sens ; écrire son prénom.</td><td>9</td></tr>
-<tr><td>📖 Mobiliser le langage</td><td>Écouter une histoire, répondre à des questions, remettre 4 images dans l'ordre, raconter avec ses mots.</td><td>12, 13</td></tr></table>
+<tr><td>📖 Mobiliser le langage</td><td>Écouter une histoire, répondre à des questions, remettre 4 images dans l'ordre, raconter avec ses mots.</td><td>avec des albums</td></tr></table>
 <h3>Planning sur 6 semaines (3 à 4 séances par semaine)</h3>
 <table class="pt"><tr><th>Semaine</th><th>Séance A</th><th>Séance B</th><th>Séance C</th><th>Jeu du week-end</th></tr>
-<tr><td>1</td><td>Formes : je colorie (p. 2)</td><td>Compter jusqu'à 5 avec des objets</td><td>Histoire de Nino (p. 12)</td><td>Chasse aux ronds et carrés dans la maison</td></tr>
-<tr><td>2</td><td>Formes : je relie (p. 3)</td><td>Je compte et j'entoure (p. 8)</td><td>Images dans l'ordre (p. 13)</td><td>Jeu de l'oie avec un dé (1 à 3)</td></tr>
+<tr><td>1</td><td>Formes : je colorie (p. 2)</td><td>Compter jusqu'à 5 avec des objets</td><td>Lire un album ensemble</td><td>Chasse aux ronds et carrés dans la maison</td></tr>
+<tr><td>2</td><td>Formes : je relie (p. 3)</td><td>Je compte et j'entoure (p. 8)</td><td>Raconter l'album avec ses mots</td><td>Jeu de l'oie avec un dé (1 à 3)</td></tr>
 <tr><td>3</td><td>Mélange de peinture (p. 4)</td><td>Colliers de perles (p. 6), avec de vraies perles</td><td>Écrire 1, 2, 3 (p. 9)</td><td>Enfiler un vrai collier avec un motif</td></tr>
 <tr><td>4</td><td>Colorie selon le code (p. 5)</td><td>J'ajoute (p. 10), avec des jetons</td><td>Écrire 4, 5 (p. 9)</td><td>Mettre la table : 1 assiette par personne</td></tr>
-<tr><td>5</td><td>Collier de formes (p. 7)</td><td>J'enlève (p. 11), avec des gâteaux</td><td>Raconter Nino à papa ou maman</td><td>Bataille de cartes (1 à 6)</td></tr>
+<tr><td>5</td><td>Collier de formes (p. 7)</td><td>J'enlève (p. 11), avec des gâteaux</td><td>Groupes de 3 (cahier 2)</td><td>Bataille de cartes (1 à 6)</td></tr>
 <tr><td>6</td><td>Bilan : refaire une page réussie</td><td>Bilan : jeux de nombres</td><td>Choisir une nouvelle histoire</td><td>Fête des réussites 🎉</td></tr></table>
 <p class="tip">💡 Toujours manipuler avant d'écrire : jetons, perles, Lego, fruits. Pour chaque page, entourez le smiley en bas : 😀 réussi seul, 🙂 avec aide, 😐 à revoir.</p></section>"""
 
@@ -465,10 +465,10 @@ objectifs = """<section class="pg prog"><h1>🎯 Objectifs officiels de la moyen
 <tr><td>🌱 Explorer le monde</td><td>Observer animaux et plantes ; les 5 sens ; utiliser des objets simples (tablette, outils).</td></tr></table>
 <h3>Où travailler chaque objectif dans ce cahier</h3>
 <table class="pt"><tr><th>Objectif</th><th>Pages</th></tr>
-<tr><td>Faire des groupes de 3, compléter ou barrer</td><td>14, 15, 16</td></tr>
-<tr><td>Reconnaître les chiffres, relier quantité et chiffre</td><td>8, 17, 18</td></tr>
-<tr><td>Combinaisons de couleurs (toutes les façons de ranger)</td><td>19, 20</td></tr>
-<tr><td>Comprendre, décrire et raconter une histoire</td><td>12, 13, 21, 22</td></tr></table></section>"""
+<tr><td>Faire des groupes de 3, compléter ou barrer</td><td>12, 13, 14</td></tr>
+<tr><td>Reconnaître les chiffres, relier quantité et chiffre</td><td>8, 15, 16</td></tr>
+<tr><td>Combinaisons de couleurs (toutes les façons de ranger)</td><td>17, 18</td></tr>
+</table></section>"""
 
 css = f"""@page{{size:A4;margin:0}}*{{box-sizing:border-box}}body{{margin:0;font-family:Fredoka,sans-serif;color:{INK}}}
 .pg{{width:210mm;height:297mm;padding:12mm 13mm;page-break-after:always;display:flex;flex-direction:column;position:relative;overflow:hidden}}
@@ -494,8 +494,9 @@ body{{counter-reset:p 1}}"""
 head = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Cahier de Yanis - MS</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Andika&display=swap" rel="stylesheet">
 <style>{css}</style></head>"""
-N1 = 12
+pages = [p for p in pages if 'comprendre un récit' not in p]
+N1 = 10
 (OUT / "cahier-yanis-ms.html").write_text(head + f"<body>{prog}{''.join(pages[:N1])}</body></html>", encoding="utf-8")
-cover2 = objectifs.replace('<section class="pg prog"><h1>', '<section class="pg prog"><div class="cover" style="margin-bottom:12px"><div class="cv-t">Cahier de Yanis · 2</div><div class="cv-s">La suite du cahier 1 · pages 14 à 22</div></div><h1 style="font-size:22px">', 1)
-(OUT / "cahier-yanis-ms-2.html").write_text(head.replace("counter-reset:p 1", "counter-reset:p 13") + f"<body>{cover2}{''.join(pages[N1:])}</body></html>", encoding="utf-8")
+cover2 = objectifs.replace('<section class="pg prog"><h1>', '<section class="pg prog"><div class="cover" style="margin-bottom:12px"><div class="cv-t">Cahier de Yanis · 2</div><div class="cv-s">La suite du cahier 1 · pages 12 à 18</div></div><h1 style="font-size:22px">', 1)
+(OUT / "cahier-yanis-ms-2.html").write_text(head.replace("counter-reset:p 1", "counter-reset:p 11") + f"<body>{cover2}{''.join(pages[N1:])}</body></html>", encoding="utf-8")
 print("ok", N1 + 1, len(pages) - N1 + 1)

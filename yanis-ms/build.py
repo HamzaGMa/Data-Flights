@@ -258,6 +258,133 @@ for i, sc in enumerate(order):
 page("L'histoire : je remets dans l'ordre", "Découpe les 4 images, colle-les dans l'ordre de l'histoire et écris 1, 2, 3, 4 dans les cases. Raconte !",
      svg(700, 650, b), "Mobiliser le langage : comprendre un récit", "📖")
 
+
+# ---------- NOUVELLES PAGES ----------
+def star(x, y, s=34, fill=C["jaune"]):
+    return shape("etoile", x, y, s, fill=fill, sw=2.5)
+
+
+def frame(x, y, w, h, fill="#fafbff", stroke="#cfd6ea"):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="{fill}" stroke="{stroke}" stroke-width="2.5"/>'
+
+
+# 13. Groupes de 3 : points
+b = ""
+counts = [3, 1, 5, 2, 4, 3, 6, 2]
+for i, n in enumerate(counts):
+    col, row = i % 2, i // 2
+    x, y = 15 + col * 345, 10 + row * 152
+    b += frame(x, y, 330, 140)
+    pts = [(60, 45), (140, 95), (220, 40), (270, 100), (100, 100), (180, 60)]
+    random.shuffle(pts)
+    for (px, py) in pts[:n]:
+        b += f'<circle cx="{x+px}" cy="{y+py}" r="17" fill="{C["rouge"] if row % 2 == 0 else C["bleu"]}" stroke="{INK}" stroke-width="2"/>'
+page("Je fais des groupes de 3 (points)", "Dans chaque cadre, il doit y avoir 3 points. S'il en manque, dessine-les. S'il y en a trop, barre ceux qui sont en trop.",
+     svg(700, 620, b), "Construire les premiers outils pour structurer sa pensée", "🔢")
+
+# 14. Groupes de 3 : images
+b = ""
+objs = [(apple, 2), (ball, 4), (fish, 3), (star, 1), (apple, 5), (fish, 2), (ball, 3), (star, 6)]
+for i, (f, n) in enumerate(objs):
+    col, row = i % 2, i // 2
+    x, y = 15 + col * 345, 10 + row * 152
+    b += frame(x, y, 330, 140, "#fffaf0", "#ffe0a8")
+    for j in range(n):
+        cx = x + 45 + (j % 3) * 90 + (25 if j >= 3 else 0)
+        cy = y + 45 + (j // 3) * 55
+        b += f(cx, cy, 38) if f is not fish else fish(cx - 10, cy, 34)
+page("Je fais des groupes de 3 (images)", "Compte les objets de chaque cadre. Il en faut 3 : dessine ceux qui manquent ou barre ceux qui sont en trop. Dis « 1, 2, 3 » en touchant chaque objet.",
+     svg(700, 620, b), "Construire les premiers outils pour structurer sa pensée", "🔢")
+
+# 15. Collier : entourer des groupes de 3 perles
+b = ""
+lines = [9, 6, 7, 12]
+for r, n in enumerate(lines):
+    y = 80 + r * 150
+    b += f'<path d="M20 {y} Q350 {y+35} 680 {y}" stroke="{INK}" stroke-width="2.5" fill="none"/>'
+    cols = [C["rouge"], C["jaune"], C["bleu"], C["vert"]]
+    for j in range(n):
+        x = 50 + j * (600 / max(n - 1, 1))
+        yy = y + 35 * (1 - ((x - 350) / 330) ** 2) * 0.5
+        b += f'<circle cx="{x:.0f}" cy="{yy:.0f}" r="19" fill="{cols[r]}" stroke="{INK}" stroke-width="2.5"/>'
+    b += f'<text x="20" y="{y-30}" font-size="20" font-family="Fredoka" fill="{INK}">Collier {r+1} : combien de groupes de 3 ?</text>' + box(600, y - 62, 40)
+page("Les colliers : je fais des paquets de 3", "Entoure les perles par paquets de 3. Combien de paquets ? Écris le nombre dans la case. Reste-t-il des perles seules ?",
+     svg(700, 620, b), "Composer et décomposer les nombres", "📿")
+
+# 16. Je trouve les chiffres
+b = ""
+random.seed(11)
+grid = [random.choice("12345") for _ in range(48)]
+for i, d in enumerate(grid):
+    col, row = i % 8, i // 8
+    b += f'<text x="{55+col*85}" y="{80+row*88}" font-size="58" font-family="Andika" fill="{INK}" text-anchor="middle">{d}</text>'
+leg = "".join(f'<rect x="{30+i*130}" y="560" width="34" height="34" rx="8" fill="{c}" stroke="{INK}" stroke-width="2"/><text x="{74+i*130}" y="588" font-size="28" font-family="Andika" fill="{INK}">{d}</text>'
+              for i, (d, c) in enumerate(zip("12345", [C["rouge"], C["bleu"], C["jaune"], C["vert"], C["orange"]])))
+page("Je trouve les chiffres", "Entoure chaque chiffre avec sa couleur : 1 en rouge, 2 en bleu, 3 en jaune, 4 en vert, 5 en orange. Combien de 3 as-tu trouvés ?",
+     svg(700, 610, b + leg), "Reconnaître les chiffres", "🔎")
+
+# 17. Combien ? je relie au chiffre
+b = ""
+qty = [4, 2, 5, 1, 3]
+order = [3, 1, 5, 2, 4]
+for i, n in enumerate(qty):
+    y = 60 + i * 115
+    for j in range(n):
+        b += f'<circle cx="{50+j*45}" cy="{y}" r="16" fill="{C["violet"]}" stroke="{INK}" stroke-width="2"/>'
+    b += f'<circle cx="300" cy="{y}" r="7" fill="{INK}"/>'
+    b += f'<circle cx="470" cy="{y}" r="7" fill="{INK}"/><text x="580" y="{y+22}" font-size="64" font-family="Andika" fill="{INK}" text-anchor="middle">{order[i]}</text>'
+page("Combien ? Je relie", "Compte les points de chaque ligne et relie-les au bon chiffre avec ton crayon.",
+     svg(700, 600, b), "Associer quantité et chiffre", "🔗")
+
+# 18. Combinaisons de 2 couleurs puis 3 couleurs (modèle)
+def tower(x, y, cols, s=58, empty=False):
+    out = ""
+    for k, c in enumerate(cols):
+        out += f'<rect x="{x}" y="{y+k*s}" width="{s}" height="{s}" rx="8" fill="{"#fff" if empty else C[c]}" stroke="{INK}" stroke-width="2.5"/>'
+    return out
+
+import itertools
+b = f'<text x="20" y="34" font-size="22" font-family="Fredoka" fill="{INK}">Avec 2 couleurs : 2 façons</text>'
+for i, p in enumerate(itertools.permutations(["rouge", "bleu"])):
+    b += tower(40 + i * 110, 55, p)
+b += f'<text x="20" y="225" font-size="22" font-family="Fredoka" fill="{INK}">Avec 3 couleurs : 6 façons</text>'
+names = {"rouge": "R", "vert": "V", "jaune": "J"}
+for i, p in enumerate(itertools.permutations(["rouge", "vert", "jaune"])):
+    x = 30 + i * 112
+    b += tower(x, 250, p, 62)
+    b += f'<text x="{x+31}" y="465" font-size="18" font-family="Fredoka" fill="{INK}" text-anchor="middle">{"-".join(names[c] for c in p)}</text>'
+b += f'<text x="20" y="520" font-size="18" font-family="Andika" fill="{INK}">Compare deux tours côte à côte : qu\'est-ce qui a changé de place ?</text>'
+b += f'<text x="20" y="550" font-size="18" font-family="Andika" fill="{INK}">Montre la tour où le rouge est en haut. Où le jaune est en bas ?</text>'
+page("Les combinaisons de couleurs (modèle)", "Regarde toutes les façons de ranger les couleurs. Aucune tour n'est pareille ! Montre-les du doigt une par une et dis les couleurs de haut en bas.",
+     svg(700, 580, b), "Explorer des suites organisées", "🎨")
+
+# 19. Combinaisons à faire soi-même
+b = f'<text x="20" y="34" font-size="22" font-family="Fredoka" fill="{INK}">Avec rouge, vert, jaune : colorie les 6 tours toutes différentes</text>'
+b += tower(30, 55, ["rouge", "vert", "jaune"], 62)
+for i in range(1, 6):
+    b += tower(30 + i * 112, 55, ["rouge"] * 3, 62, empty=True)
+b += f'<text x="20" y="300" font-size="22" font-family="Fredoka" fill="{INK}">Trouve les 2 tours identiques et entoure-les</text>'
+sets = [("rouge", "bleu", "jaune"), ("jaune", "bleu", "rouge"), ("bleu", "rouge", "jaune"), ("rouge", "bleu", "jaune"), ("jaune", "rouge", "bleu"), ("bleu", "jaune", "rouge")]
+for i, p in enumerate(sets):
+    b += tower(30 + i * 112, 320, p, 62)
+page("Les combinaisons de couleurs (à toi !)", "La première tour est faite. Colorie les 5 autres, chacune dans un ordre différent. Puis cherche les deux tours pareilles en bas.",
+     svg(700, 520, b), "Explorer des suites organisées", "🎨")
+
+# 20. Histoire 2
+story2 = """<div class="story"><h2>Lila la coccinelle compte ses points</h2>
+<p>Lila est une petite coccinelle <b style="color:#e63946">rouge</b>. Sur son dos, elle a <b>3 points noirs</b> : un, deux, trois.</p>
+<p>Un matin, elle rencontre son ami Tom l'escargot. « Lila, tu as combien de points ? » « J'en ai 3 ! »</p>
+<p>Ils trouvent un panier de fraises. Lila en prend <b>2</b>, Tom en prend <b>1</b>. « Ensemble, nous en avons 3 ! »</p>
+<p>Le vent souffle très fort. Une fraise roule dans l'herbe. « Oh non ! Il n'en reste que 2. »</p>
+<p>Tom a une idée : « Partageons : une pour toi, une pour moi. » Lila sourit : « Merci Tom, tu es un vrai ami. »</p></div>
+<div class="qs"><h3>Questions à poser</h3><ol>
+<li>Qui sont les deux amis de l'histoire ?</li><li>De quelle couleur est Lila ? Combien a-t-elle de points ? Montre avec tes doigts.</li>
+<li>Combien de fraises ont-ils en tout ? Et après le vent ?</li><li>Comment Tom partage-t-il les fraises ?</li>
+<li>Toi, avec qui aimes-tu partager ?</li></ol>
+<h3>Dessine Lila avec ses 3 points</h3><div style="border:2.5px dashed #9aa0b4;border-radius:16px;height:58mm"></div></div>"""
+page("Nouvelle histoire : Lila la coccinelle", "L'adulte lit l'histoire, Yanis montre les quantités avec ses doigts, puis répond aux questions et dessine.",
+     story2, "Mobiliser le langage : comprendre un récit", "📖")
+
 # ---------- programme ----------
 prog = """<section class="pg prog"><div class="cover"><div class="cv-t">Cahier de Yanis</div><div class="cv-s">Moyenne section · Programme d'apprentissage à la maison</div></div>
 <p class="intro">Ce cahier suit le <b>programme de l'école maternelle (cycle 1)</b> de l'Éducation nationale, appliqué dans toutes les écoles, dont celles de l'académie de Versailles. Il complète ce que Yanis fait en classe, sans le remplacer. <b>Séances courtes (10 à 15 min)</b>, dans le jeu, quand Yanis est disponible et en forme : on s'arrête dès qu'il est fatigué. On félicite l'effort plus que le résultat.</p>
@@ -276,6 +403,26 @@ prog = """<section class="pg prog"><div class="cover"><div class="cv-t">Cahier d
 <tr><td>5</td><td>Collier de formes (p. 7)</td><td>J'enlève (p. 11), avec des gâteaux</td><td>Raconter Nino à papa ou maman</td><td>Bataille de cartes (1 à 6)</td></tr>
 <tr><td>6</td><td>Bilan : refaire une page réussie</td><td>Bilan : jeux de nombres</td><td>Choisir une nouvelle histoire</td><td>Fête des réussites 🎉</td></tr></table>
 <p class="tip">💡 Toujours manipuler avant d'écrire : jetons, perles, Lego, fruits. Pour chaque page, entourez le smiley en bas : 😀 réussi seul, 🙂 avec aide, 😐 à revoir.</p></section>"""
+
+
+objectifs = """<section class="pg prog"><h1>🎯 Objectifs officiels de la moyenne section</h1>
+<p class="intro">D'après le programme de l'école maternelle (cycle 1) de l'Éducation nationale : BO n°25 du 24 juin 2021, avec les nouveaux programmes de <b>mathématiques</b> et de <b>français</b> (BO n°41 du 31 octobre 2024, en vigueur depuis la rentrée 2025). Ce sont des repères ; chaque enfant avance à son rythme.</p>
+<table class="pt"><tr><th style="width:30%">Domaine</th><th>Ce que Yanis apprend en MS</th></tr>
+<tr><td>🗣️ Langage oral</td><td>Parler en phrases ; raconter un événement vécu ; comprendre une histoire lue et la reformuler ; apprendre des comptines et des mots nouveaux (vocabulaire du quotidien, des couleurs, des formes) ; frapper les syllabes d'un mot.</td></tr>
+<tr><td>✍️ Écrit</td><td>Reconnaître les lettres de son prénom ; écrire son prénom en capitales ; savoir que l'écrit raconte quelque chose ; tenir correctement le crayon ; tracer ronds, traits, ponts, vagues.</td></tr>
+<tr><td>🔢 Nombres</td><td>Réciter la suite des nombres au-delà de 10 ; dénombrer une collection jusqu'à 5-6 objets ; constituer une collection d'une quantité donnée ; associer quantité, mot-nombre et chiffre ; reconnaître sans compter 1, 2, 3 ; comparer « plus / moins / autant » ; ajouter ou retirer 1 ; décomposer 3, 4, 5 (3 = 2 + 1).</td></tr>
+<tr><td>🔷 Formes et suites</td><td>Reconnaître et nommer rond, carré, triangle, rectangle ; classer, trier, ranger par taille ; reproduire et continuer une suite de 2 ou 3 éléments (algorithme) ; essayer toutes les façons de ranger des objets.</td></tr>
+<tr><td>🧭 Espace et temps</td><td>Se repérer : devant/derrière, dessus/dessous, à côté ; avant/après ; les moments de la journée ; les jours de la semaine.</td></tr>
+<tr><td>🎨 Arts</td><td>Nommer les couleurs ; découvrir les mélanges ; dessiner un bonhomme ; chanter et écouter de la musique.</td></tr>
+<tr><td>🏃 Corps et motricité</td><td>Courir, sauter, lancer, attraper ; s'habiller seul ; découper avec des ciseaux ; enfiler des perles.</td></tr>
+<tr><td>🤝 Vivre ensemble</td><td>Attendre son tour, partager, respecter les règles du jeu ; exprimer ses émotions avec des mots.</td></tr>
+<tr><td>🌱 Explorer le monde</td><td>Observer animaux et plantes ; les 5 sens ; utiliser des objets simples (tablette, outils).</td></tr></table>
+<h3>Où travailler chaque objectif dans ce cahier</h3>
+<table class="pt"><tr><th>Objectif</th><th>Pages</th></tr>
+<tr><td>Faire des groupes de 3, compléter ou barrer</td><td>14, 15, 16</td></tr>
+<tr><td>Reconnaître les chiffres, relier quantité et chiffre</td><td>8, 17, 18</td></tr>
+<tr><td>Combinaisons de couleurs (toutes les façons de ranger)</td><td>19, 20</td></tr>
+<tr><td>Comprendre et raconter une histoire</td><td>12, 13, 21</td></tr></table></section>"""
 
 css = f"""@page{{size:A4;margin:0}}*{{box-sizing:border-box}}body{{margin:0;font-family:Fredoka,sans-serif;color:{INK}}}
 .pg{{width:210mm;height:297mm;padding:12mm 13mm;page-break-after:always;display:flex;flex-direction:column;position:relative;overflow:hidden}}
@@ -300,6 +447,6 @@ body{{counter-reset:p 1}}"""
 
 html = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Cahier de Yanis - MS</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Andika&display=swap" rel="stylesheet">
-<style>{css}</style></head><body>{prog}{''.join(pages)}</body></html>"""
+<style>{css}</style></head><body>{prog}{objectifs}{''.join(pages)}</body></html>"""
 (OUT / "cahier-yanis-ms.html").write_text(html, encoding="utf-8")
-print("html ok", len(pages) + 1, "pages")
+print("html ok", len(pages) + 2, "pages")

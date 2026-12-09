@@ -95,6 +95,11 @@ textarea.in{resize:vertical}
 .vc summary:before{content:"▸";transition:.2s}.vc details[open] summary:before{transform:rotate(90deg)}
 .sm{font-size:12px;color:var(--mut);margin-left:auto;white-space:nowrap}
 .late{color:var(--bad)!important;font-weight:600}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
+.hs{display:flex;flex-direction:column;gap:8px;transition:box-shadow .3s,transform .3s}.hs.on{box-shadow:0 0 0 4px #6366f1,0 16px 40px #6366f155;transform:scale(1.02)}
+.hsvg{background:#f7fbff;border-radius:14px;overflow:hidden}.hsvg svg{width:100%;display:block}
+.hn{position:absolute;top:12px;left:12px;background:#6366f1;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-weight:800}
+.hs p{margin:0;font-size:15px;line-height:1.5}.hs .hq{color:#4338ca;background:#eef2ff;border-radius:10px;padding:6px 10px;font-size:14px}
 .ctasks{background:#faf8fc;border-radius:14px;padding:10px 12px}.ctasks .ch{font-weight:700;font-size:13px;display:flex;justify-content:space-between;margin-bottom:4px}
 .ct{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:4px 0;cursor:pointer}.ct .tx{flex:1}.ct input{accent-color:var(--c);width:16px;height:16px}.ct em{font-style:normal;font-size:11.5px;color:var(--mut)}.ct em.late{color:var(--bad)}
 .etasks{display:flex;flex-direction:column;gap:6px}.er{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px 6px}
@@ -231,6 +236,7 @@ main{padding:14px 12px 60px}.ov .top{padding:14px}.ov .bd{padding:12px 14px 14px
 .kpi b{font-size:26px}.hero{padding:20px}
 }
 @media(min-width:1500px){main{max-width:1500px}</style>
+<script src="histoires.js"></script>
 <script>const PCSS=`body{font-family:"Plus Jakarta Sans",Segoe UI,sans-serif;max-width:900px;margin:24px auto;padding:0 18px;color:#241f33;font-size:11.5pt}
 @page{size:A4;margin:14mm}
 .pr-cover{border-bottom:3px solid #e4577a;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end}
@@ -333,6 +339,7 @@ const M={
   courses:{ic:'🛒',t:'Courses',g:'Quotidien',one:'article',f:[S('article','Article','text',{req:1}),S('quantite','Quantité'),S('rayon','Rayon','select',{o:RAYONS})]},
   activites:{ic:'🎈',t:'Activités & sorties',g:'Quotidien',one:'activité',f:[S('titre','Activité','text',{w:1,req:1}),S('type','Type','select',{o:['Sortie','Sport','Culture','Restaurant','Anniversaire','Rendez-vous','École','Autre']}),S('date','Date','date',{req:1}),S('heure','Heure','time'),S('lieu','Lieu'),S('cout','Coût (€)','number'),S('personnes','Participants','people',{w:1}),S('notes','Notes','textarea',{w:1})]},
   voyages:{ic:'✈️',t:'Voyages',g:'Quotidien',one:'voyage',f:[S('destination','Destination','text',{w:1,req:1}),S('debut','Départ','date'),S('fin','Retour','date'),S('statut','Statut','select',{o:['Idée','Planifié','Réservé','Fait']}),S('budget','Budget (€)','number'),S('depense','Dépensé (€)','number'),S('image','Photo','image',{w:1}),S('personnes','Voyageurs','people',{w:1}),S('etapes','Roadmap (étapes)','sub',{w:1,sf:[['text','Étape'],['date','','date']]}),S('notes','Notes','textarea',{w:1})]},
+  histoires:{ic:'🎧',t:'Histoires audio',g:'Quotidien'},
   documents:{ic:'📄',t:'Documents',g:'Quotidien',one:'document',f:[S('titre','Titre','text',{w:1,req:1}),S('categorie','Catégorie','select',{o:['Administratif','Santé','École','Maison','Finances','Voyage','Autre']}),S('date','Date / expiration','date'),S('fichier','Fichier (image, PDF, texte)','file',{w:1}),S('personnes','Concerne','people',{w:1}),S('notes','Notes','textarea',{w:1})]},
   membres:{ic:'👨‍👩‍👧',t:'Foyer',g:'Foyer',one:'membre',f:[S('nom','Nom','text',{req:1}),S('role','Rôle','select',{o:['Parent','Enfant','Grand-parent','Autre']}),S('naissance','Date de naissance','date'),S('couleur','Couleur','color')]}
 };
@@ -404,6 +411,11 @@ dashboard(){
 },
 vision(){const l=apply(DB.vision,'theme').sort((x,y)=>(x.ordre??99)-(y.ordre??99));
   return head('Notre vision, notre destin','Planifier · Agir · Persévérer · Remercier',addBtn('vision'))+`<div class="quote">« Et quiconque place sa confiance en Allah, Allah lui suffit. » <small style="color:var(--mut)">(Sourate At-Talâq, 65:3)</small></div><a class="banner" href="vision.webp" target="_blank" rel="noopener"><img src="vision.webp" alt="Vision board familial"></a>`+toolbar(Object.keys(THEMES),THEMES)+`<div class="help">👆 Cliquez sur un objectif pour voir ses actions, cocher ce qui est fait et piocher dans les idées.</div>`+(l.length?`<div class="vgrid">${l.map(visCard).join('')}</div>`:empty('vision'))},
+histoires(){const h=HIST.find(x=>x.id===STORY)||HIST[0];
+  return head('Histoires audio','Écouter, regarder l\'image, décrire et répondre')+`<div class="toolbar">${HIST.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="story" data-v="${x.id}">${x.emo} ${esc(x.titre)}</button>`).join('')}</div>
+  <div class="help">🔊 Montez le son. <b>▶ Tout écouter</b> lit l'histoire avec les bruitages (vent, pluie, oiseaux…). Après chaque image, faites décrire l'image à l'enfant.</div>
+  <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap"><button class="btn p" data-act="playAll">▶ Tout écouter</button><button class="btn" data-act="stopAud">⏹ Stop</button></div>
+  <div class="hgrid">${h.scenes.map((c,i)=>`<div class="card hs" id="hs${i}"><div class="hsvg"><svg viewBox="0 0 325 290" xmlns="http://www.w3.org/2000/svg">${c.svg}</svg></div><div class="hn">${i+1}</div><p>${c.seq.filter(x=>x.t).map(x=>esc(x.t)).join(' ')}</p><p class="hq">💬 ${esc(c.q)}</p><button class="btn s i" data-act="playOne" data-i="${i}">▶ Écouter l'image ${i+1}</button></div>`).join('')}</div>`},
 plan(){
   const mems=DB.membres,t=today(),w=iso(addD(new Date(),7)),mo=iso(addD(new Date(),31));let L=allActions();
   if(filt==='Moi'&&ME)L=L.filter(a=>a.qui===ME);else if(filt==='Sans responsable')L=L.filter(a=>!a.qui);else{const m=mems.find(x=>x.nom===filt);if(m)L=L.filter(a=>a.qui===m.id)}
@@ -445,7 +457,7 @@ calendrier(){
   return head(calD.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase()),'Tout le foyer en un coup d\'œil',`<button class="btn" data-act="cal" data-v="-1">‹</button><button class="btn" data-act="cal" data-v="0">Aujourd'hui</button><button class="btn" data-act="cal" data-v="1">›</button><button class="btn i" data-act="newMeet">🤝 Réunion</button>${addBtn('calendrier')}`)+
   `<div class="cal"><div class="cal-h">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(d=>`<div>${d}</div>`).join('')}</div><div class="cal-g">${cells}</div></div>
   <div class="toolbar" style="margin-top:14px">${[['Réunions','#6366f1'],['Vision & actions','#e4577a'],['Projets','#f97316'],['Voyages','#06b6d4'],['Achats','#f59e0b'],['Événements','#8b5cf6'],['Anniversaires','#dc2626']].map(([n,c])=>`<span class="tag"><span class="dot" style="background:${c}"></span>${n}</span>`).join('')}</div>`},
-documents(){const l=apply(DB.documents,'categorie');const t=today();return head('Documents','Papiers importants du foyer',addBtn('documents'))+`<p class="sec-t" style="margin:4px 0 10px">📚 Guides et cahiers</p><div class="grid" style="margin-bottom:22px">${[['📖','Guide d\'utilisation Notre Foyer','Comment utiliser l\'application','docs/guide-notre-foyer.pdf','#6366f1'],['✏️','Cahier de Yanis (MS)','22 pages : formes, couleurs, nombres, groupes de 3, combinaisons, histoires + objectifs officiels','docs/cahier-yanis-ms.pdf','#f59e0b']].map(([i,t,d,u,c])=>`<a class="card" href="${u}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;border-top:5px solid ${c};display:flex;gap:14px;align-items:center"><span style="font-size:34px">${i}</span><span style="flex:1"><b style="font:700 16px Outfit">${t}</b><br><small style="color:var(--mut)">${d}</small></span><span class="btn s">Ouvrir PDF</span></a>`).join('')}</div><p class="sec-t" style="margin:4px 0 10px">📁 Nos documents</p>`+toolbar(M.documents.f[1].o)+(l.length?`<div class="grid">${l.map(d=>{const ex=d.date&&d.date<t;const ic={Administratif:'🗂️',Santé:'🩺',École:'🎒',Maison:'🏡',Finances:'💶',Voyage:'🛂'}[d.categorie]||'📄';const u=furl(d.fichier);return `<div class="card">${acts('documents',d.id)}${u&&/^image/.test(d.fichier.type||'')?`<img class="thumb" src="${esc(u)}" alt="">`:`<div class="doc-ic">${ic}</div>`}<h3>${esc(d.titre)}</h3><div class="meta"><span class="tag">${esc(d.categorie||'')}</span>${d.date?`<span class="${ex?'late':''}">📅 ${fd(d.date)}</span>`:''}${avs(d.personnes)}</div>${d.notes?`<p style="color:var(--mut);margin:4px 0">${esc(d.notes)}</p>`:''}${u?`<a class="btn s" target="_blank" rel="noopener" href="${esc(u)}">📎 ${esc(d.fichier.name)}</a>`:''}</div>`}).join('')}</div>`:empty('documents'))},
+documents(){const l=apply(DB.documents,'categorie');const t=today();return head('Documents','Papiers importants du foyer',addBtn('documents'))+`<p class="sec-t" style="margin:4px 0 10px">📚 Guides et cahiers</p><div class="grid" style="margin-bottom:22px">${[['📖','Guide d\'utilisation Notre Foyer','Comment utiliser l\'application','docs/guide-notre-foyer.pdf','#6366f1'],['✏️','Cahier de Yanis 1 (MS)','Pages 1 à 13 : programme, formes, couleurs, colliers, compter, chiffres, histoire de Nino','docs/cahier-yanis-ms.pdf','#f59e0b'],['✏️','Cahier de Yanis 2 (suite)','Pages 14 à 22 : objectifs officiels, groupes de 3, chiffres, combinaisons de couleurs, histoire de Lila','docs/cahier-yanis-ms-2.pdf','#e4577a']].map(([i,t,d,u,c])=>`<a class="card" href="${u}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;border-top:5px solid ${c};display:flex;gap:14px;align-items:center"><span style="font-size:34px">${i}</span><span style="flex:1"><b style="font:700 16px Outfit">${t}</b><br><small style="color:var(--mut)">${d}</small></span><span class="btn s">Ouvrir PDF</span></a>`).join('')}</div><p class="sec-t" style="margin:4px 0 10px">📁 Nos documents</p>`+toolbar(M.documents.f[1].o)+(l.length?`<div class="grid">${l.map(d=>{const ex=d.date&&d.date<t;const ic={Administratif:'🗂️',Santé:'🩺',École:'🎒',Maison:'🏡',Finances:'💶',Voyage:'🛂'}[d.categorie]||'📄';const u=furl(d.fichier);return `<div class="card">${acts('documents',d.id)}${u&&/^image/.test(d.fichier.type||'')?`<img class="thumb" src="${esc(u)}" alt="">`:`<div class="doc-ic">${ic}</div>`}<h3>${esc(d.titre)}</h3><div class="meta"><span class="tag">${esc(d.categorie||'')}</span>${d.date?`<span class="${ex?'late':''}">📅 ${fd(d.date)}</span>`:''}${avs(d.personnes)}</div>${d.notes?`<p style="color:var(--mut);margin:4px 0">${esc(d.notes)}</p>`:''}${u?`<a class="btn s" target="_blank" rel="noopener" href="${esc(u)}">📎 ${esc(d.fichier.name)}</a>`:''}</div>`}).join('')}</div>`:empty('documents'))},
 membres(){return head('Notre foyer','Les membres et leurs comptes',addBtn('membres'))+(DB.membres.length?`<div class="grid">${DB.membres.map(m=>{const tk=allActions().filter(t=>t.qui===m.id&&!t.done);return `<div class="card">${acts('membres',m.id)}<div style="display:flex;gap:12px;align-items:center">${av(m,52)}<div><h3 style="margin:0">${esc(m.nom)}</h3><span class="tag">${esc(m.role||'')}</span> ${m.id===ME?'<span class="tag t-ok">C\'est moi</span>':''}</div></div><div class="meta" style="margin-top:12px">${m.naissance?'🎂 '+fd(m.naissance)+' · ':''}${tk.length} action(s) ouverte(s) · ${DB.idees.filter(i=>i.par===m.id).length} idée(s)</div>${tk.length?`<ul class="tasks">${tk.slice(0,5).map(actRow).join('')}</ul>`:''}</div>`}).join('')}</div>`:empty('membres'))+`<p style="color:var(--mut);margin-top:18px;font-size:13.5px">Connexion : chaque personne ouvre la page avec son propre compte Claude (Partager → rôle Contributeur), puis clique une fois sur « Qui êtes-vous ? ». Ses idées, réunions et éléments créés sont ensuite signés de son nom.</p>`}
 };
 function furl(f){return f?(f.id?signed(f.id):safeUrl(f.data)):''}
@@ -469,7 +481,29 @@ function objView(id){const v=DB.vision.find(x=>x.id===id);if(!v)return;const c=t
     <form class="qa" id="oidea" data-id="${esc(id)}"><input class="in" name="t" placeholder="Votre idée…" required><button class="btn s">💡 Proposer</button></form></div>
   </div></div>`;
   $('modal').classList.add('on');OPEN=id}
-let OPEN=null;
+let OPEN=null,STORY='nino',ACTX=null,PLAYID=0;
+function ac(){ACTX=ACTX||new (window.AudioContext||window.webkitAudioContext)();if(ACTX.state==='suspended')ACTX.resume();return ACTX}
+function noise(a,dur){const b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;return s}
+function tone(a,f,t0,dur,type='sine',vol=.25,f2){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}
+function fx(k){const a=ac(),t=a.currentTime;let dur=1;
+  if(k==='wind'||k==='waves'){dur=k==='wind'?3.2:3;const n=noise(a,dur),f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.Q.value=k==='wind'?1.2:.6;
+    if(k==='wind'){f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(1200,t+1.4);f.frequency.linearRampToValueAtTime(400,t+dur)}else{f.frequency.value=500}
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(k==='wind'?.7:.4,t+1);if(k==='waves'){g.gain.linearRampToValueAtTime(.1,t+1.6);g.gain.linearRampToValueAtTime(.45,t+2.3)}g.gain.linearRampToValueAtTime(0,t+dur);n.connect(f).connect(g).connect(a.destination);n.start(t)}
+  else if(k==='rain'){dur=2.6;for(let i=0;i<26;i++)tone(a,900+Math.random()*900,t+Math.random()*2.4,.07,'sine',.15,300);const n=noise(a,dur),f=a.createBiquadFilter(),g=a.createGain();f.type='highpass';f.frequency.value=3000;g.gain.value=.06;n.connect(f).connect(g).connect(a.destination);n.start(t)}
+  else if(k==='birds'){dur=1.8;[0,.25,.5,1.1,1.3].forEach(d=>tone(a,2200+Math.random()*800,t+d,.12,'sine',.18,3600))}
+  else if(k==='magic'){dur=1.6;[523,659,784,1047,1319,1568].forEach((f,i)=>tone(a,f,t+i*.18,.6,'triangle',.18))}
+  else if(k==='happy'){dur=1.3;[523,659,784,659,1047].forEach((f,i)=>tone(a,f,t+i*.2,.3,'square',.07))}
+  else if(k==='pop'){dur=.35;tone(a,600,t,.15,'sine',.35,1200)}
+  else if(k==='bubble'){dur=1;[0,.2,.45].forEach(d=>tone(a,300,t+d,.18,'sine',.3,900))}
+  else if(k==='roll'){dur=1.2;tone(a,700,t,1.1,'triangle',.25,120)}
+  return new Promise(r=>setTimeout(r,dur*1000+150))}
+function say(txt){return new Promise(r=>{if(!window.speechSynthesis){r();return}const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.85;u.pitch=1.3;const v=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));if(v.length)u.voice=v.find(x=>/fr-FR/i.test(x.lang))||v[0];u.onend=u.onerror=()=>r();speechSynthesis.speak(u)})}
+function stopAud(){PLAYID++;window.speechSynthesis&&speechSynthesis.cancel();document.querySelectorAll('.hs.on').forEach(e=>e.classList.remove('on'))}
+async function playStory(i,all){stopAud();const id=++PLAYID,h=HIST.find(x=>x.id===STORY);ac();
+  for(let k=i;k<(all?h.scenes.length:i+1);k++){if(id!==PLAYID)return;document.querySelectorAll('.hs.on').forEach(e=>e.classList.remove('on'));const el=$('hs'+k);if(el){el.classList.add('on');el.scrollIntoView({behavior:'smooth',block:'center'})}
+    for(const s of h.scenes[k].seq){if(id!==PLAYID)return;await(s.fx?fx(s.fx):say(s.t))}
+    if(all&&id===PLAYID){await say('Regarde bien l\'image. '+h.scenes[k].q);await new Promise(r=>setTimeout(r,2500))}}
+  if(id===PLAYID)document.querySelectorAll('.hs.on').forEach(e=>e.classList.remove('on'))}
 
 let pending=false;
 function render(force){
@@ -477,7 +511,7 @@ function render(force){
   if(!force&&ae&&$('main').contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&ae.type!=='checkbox'){pending=true;return}
   pending=false;let g='';
   const open=[...$('main').querySelectorAll('details[open]')].map(d=>d.dataset.k);
-  $('nav').innerHTML=Object.entries(M).map(([k,m])=>{const s=m.g!==g?`<div class="grp">${(g=m.g)}</div>`:'';const n=k==='courses'?DB.courses.filter(c=>!c.fait).length:k==='plan'?allActions().filter(a=>!a.done).length:k==='dashboard'?'':(DB[store(k)]||[]).length;return s+`<a class="${view===k?'on':''}" data-act="go" data-v="${k}">${m.ic} ${m.t}${n!==''?`<span class="n">${n}</span>`:''}</a>`}).join('');
+  $('nav').innerHTML=Object.entries(M).map(([k,m])=>{const s=m.g!==g?`<div class="grp">${(g=m.g)}</div>`:'';const n=k==='courses'?DB.courses.filter(c=>!c.fait).length:k==='plan'?allActions().filter(a=>!a.done).length:k==='dashboard'||k==='histoires'?'':(DB[store(k)]||[]).length;return s+`<a class="${view===k?'on':''}" data-act="go" data-v="${k}">${m.ic} ${m.t}${n!==''?`<span class="n">${n}</span>`:''}</a>`}).join('');
   const mn=$('main');mn.innerHTML=V[view]();
   mn.querySelectorAll('details').forEach((d,i)=>{d.dataset.k=i;if(open.includes(String(i)))d.open=true});
   if(anim){mn.classList.remove('anim');void mn.offsetWidth;mn.classList.add('anim');mn.querySelectorAll('.grid>*,.masonry>*,.kpis>*,.two>*').forEach((e,i)=>e.style.setProperty('--d',Math.min(i,14)*45+'ms'));anim=false}
@@ -572,6 +606,8 @@ document.addEventListener('click',e=>{
     new(){openForm(d.m)},edit(){openForm(d.m,d.id)},
     async del(){if(await ask('Supprimer cet élément ?')){DB[store(d.m)]=L.filter(x=>x.id!==d.id);rm(store(d.m),d.id);close();render(true)}},
     close,
+    story(){stopAud();STORY=d.v;anim=true;render(true)},
+    playAll(){playStory(0,true)},playOne(){playStory(+d.i,false)},stopAud,
     obj(){objView(d.id)},
     otick(){const v=DB.vision.find(x=>x.id===d.id);v[d.f][d.i].done=el.checked;put('vision',v);objView(v.id);render(true)},
     async odel(){const v=DB.vision.find(x=>x.id===d.id);if(!await ask('Supprimer cet élément ?')){objView(v.id);return}v[d.f||'actions'].splice(+d.i,1);put('vision',v);objView(v.id);render(true)},

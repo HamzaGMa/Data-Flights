@@ -370,20 +370,66 @@ for i, p in enumerate(sets):
 page("Les combinaisons de couleurs (à toi !)", "La première tour est faite. Colorie les 5 autres, chacune dans un ordre différent. Puis cherche les deux tours pareilles en bas.",
      svg(700, 520, b), "Explorer des suites organisées", "🎨")
 
-# 20. Histoire 2
-story2 = """<div class="story"><h2>Lila la coccinelle compte ses points</h2>
+# 20. Histoire 2 : Lila (illustrée)
+def ladybug(x, y, s=1, dots=3):
+    d = [(-14, -8), (14, -8), (0, 14), (-16, 12), (16, 12), (0, -18)][:dots]
+    return (f'<g transform="translate({x},{y}) scale({s})"><circle cx="0" cy="-34" r="14" fill="{INK}"/>'
+            f'<line x1="-6" y1="-46" x2="-14" y2="-60" stroke="{INK}" stroke-width="3"/><line x1="6" y1="-46" x2="14" y2="-60" stroke="{INK}" stroke-width="3"/>'
+            f'<circle cx="-14" cy="-60" r="3.5" fill="{INK}"/><circle cx="14" cy="-60" r="3.5" fill="{INK}"/>'
+            f'<circle cx="-5" cy="-36" r="3.5" fill="#fff"/><circle cx="5" cy="-36" r="3.5" fill="#fff"/>'
+            f'<ellipse cx="0" cy="0" rx="34" ry="30" fill="{C["rouge"]}" stroke="{INK}" stroke-width="3"/>'
+            f'<line x1="0" y1="-30" x2="0" y2="30" stroke="{INK}" stroke-width="3"/>'
+            + "".join(f'<circle cx="{a}" cy="{b}" r="6" fill="{INK}"/>' for a, b in d) + '</g>')
+
+
+def snail(x, y, s=1):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M-55 20 Q-60 0 -40 -2 L40 -2 Q60 0 62 20 Z" fill="#c9e4a6" stroke="{INK}" stroke-width="3"/>'
+            f'<line x1="-48" y1="0" x2="-58" y2="-28" stroke="{INK}" stroke-width="3"/><line x1="-38" y1="0" x2="-40" y2="-30" stroke="{INK}" stroke-width="3"/>'
+            f'<circle cx="-58" cy="-30" r="4" fill="{INK}"/><circle cx="-40" cy="-32" r="4" fill="{INK}"/>'
+            f'<circle cx="15" cy="-22" r="32" fill="{C["orange"]}" stroke="{INK}" stroke-width="3"/>'
+            f'<path d="M15 -22 m-20 0 a20 20 0 1 1 20 20 a12 12 0 1 1 -10 -14" fill="none" stroke="{INK}" stroke-width="3"/></g>')
+
+
+def strawberry(x, y, s=1):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M0 22 C-22 10 -20 -12 0 -12 C20 -12 22 10 0 22Z" fill="{C["rouge"]}" stroke="{INK}" stroke-width="2.5"/>'
+            f'<path d="M-10 -12 L0 -22 L10 -12 L4 -14 L0 -8 L-4 -14Z" fill="{C["vert"]}" stroke="{INK}" stroke-width="2"/>'
+            + "".join(f'<circle cx="{a}" cy="{b}" r="1.6" fill="#ffe08a"/>' for a, b in [(-6, -2), (5, 0), (-2, 8), (8, 9), (-8, 8)]) + '</g>')
+
+
+def wind(x, y):
+    return "".join(f'<path d="M{x} {y+i*28} q40 -18 80 0 t80 0 q20 0 20 -14" fill="none" stroke="#7fb3ff" stroke-width="4" stroke-linecap="round"/>' for i in range(3))
+
+
+grass = lambda w=320, h=280: f'<rect x="0" y="{h-60}" width="{w}" height="60" fill="#d9f2c4"/>' + "".join(f'<path d="M{i} {h-60} l6 -16 l6 16" fill="#9bd36f"/>' for i in range(5, w, 26))
+L1 = grass() + ladybug(160, 150, 1.6)
+L2 = grass() + ladybug(90, 170, 1.1) + snail(225, 195, 1.1)
+L3 = grass() + ladybug(80, 175, 1) + snail(240, 200, 1) + f'<path d="M120 200 l15 -40 h50 l15 40z" fill="#e9c38f" stroke="{INK}" stroke-width="3"/>' + strawberry(145, 165) + strawberry(160, 150) + strawberry(175, 165)
+L4 = grass() + wind(20, 40) + ladybug(80, 180, 1) + snail(240, 205, 1) + strawberry(150, 190) + strawberry(185, 195) + strawberry(290, 235, .9)
+LILA = [L1, L2, L3, L4]
+big = f'<rect width="700" height="300" rx="20" fill="#eef8ff"/><circle cx="640" cy="55" r="34" fill="{C["jaune"]}" stroke="{INK}" stroke-width="3"/>' + f'<g transform="scale(2.18,1.07)">{grass()}</g>' + ladybug(220, 175, 1.7) + snail(470, 215, 1.5) + f'<path d="M320 270 l18 -48 h64 l18 48z" fill="#e9c38f" stroke="{INK}" stroke-width="3"/>' + strawberry(350, 215, 1.2) + strawberry(370, 200, 1.2) + strawberry(390, 215, 1.2)
+story2 = f"""<div style="margin-bottom:10px">{svg(700, 300, big)}</div><div class="story" style="font-size:17px"><h2>Lila la coccinelle compte ses points</h2>
 <p>Lila est une petite coccinelle <b style="color:#e63946">rouge</b>. Sur son dos, elle a <b>3 points noirs</b> : un, deux, trois.</p>
 <p>Un matin, elle rencontre son ami Tom l'escargot. « Lila, tu as combien de points ? » « J'en ai 3 ! »</p>
 <p>Ils trouvent un panier de fraises. Lila en prend <b>2</b>, Tom en prend <b>1</b>. « Ensemble, nous en avons 3 ! »</p>
-<p>Le vent souffle très fort. Une fraise roule dans l'herbe. « Oh non ! Il n'en reste que 2. »</p>
+<p>Le vent souffle très fort. Whoooosh ! Une fraise roule dans l'herbe. « Oh non ! Il n'en reste que 2. »</p>
 <p>Tom a une idée : « Partageons : une pour toi, une pour moi. » Lila sourit : « Merci Tom, tu es un vrai ami. »</p></div>
-<div class="qs"><h3>Questions à poser</h3><ol>
-<li>Qui sont les deux amis de l'histoire ?</li><li>De quelle couleur est Lila ? Combien a-t-elle de points ? Montre avec tes doigts.</li>
-<li>Combien de fraises ont-ils en tout ? Et après le vent ?</li><li>Comment Tom partage-t-il les fraises ?</li>
-<li>Toi, avec qui aimes-tu partager ?</li></ol>
-<h3>Dessine Lila avec ses 3 points</h3><div style="border:2.5px dashed #9aa0b4;border-radius:16px;height:58mm"></div></div>"""
-page("Nouvelle histoire : Lila la coccinelle", "L'adulte lit l'histoire, Yanis montre les quantités avec ses doigts, puis répond aux questions et dessine.",
+<div class="qs"><h3>Questions</h3><ol style="columns:2;font-size:14.5px">
+<li>Décris l'image : qui vois-tu ? que font-ils ?</li><li>Combien de points a Lila ? Montre avec tes doigts.</li>
+<li>Combien de fraises en tout ? Et après le vent ?</li><li>Comment Tom partage-t-il ?</li><li>Toi, avec qui aimes-tu partager ?</li></ol></div>"""
+page("Nouvelle histoire : Lila la coccinelle", "Regarde d'abord l'image et décris-la. Puis l'adulte lit (ou fais écouter l'histoire audio dans l'appli Notre Foyer). Yanis montre les quantités avec ses doigts.",
      story2, "Mobiliser le langage : comprendre un récit", "📖")
+
+b = ""
+for i, sc in enumerate([L3, L1, L4, L2]):
+    col, row = i % 2, i // 2
+    ox, oy = 15 + col * 345, 15 + row * 320
+    b += (f'<g transform="translate({ox},{oy})"><rect width="325" height="300" rx="18" fill="#f7fbff" stroke="{INK}" stroke-width="2.5" stroke-dasharray="10 6"/>'
+          f'<g transform="translate(2,10)">{sc}</g>{box(262,236,50)}<text x="20" y="30" font-size="22">✂️</text></g>')
+page("Lila : je remets dans l'ordre et je raconte", "Découpe les 4 images, remets-les dans l'ordre de l'histoire, écris 1, 2, 3, 4. Puis raconte chaque image avec tes mots.",
+     svg(700, 650, b), "Mobiliser le langage : comprendre un récit", "📖")
+
+import json
+(OUT / "scenes.json").write_text(json.dumps({"nino": [s1, s2, s3, s4], "lila": LILA}), encoding="utf-8")
 
 # ---------- programme ----------
 prog = """<section class="pg prog"><div class="cover"><div class="cv-t">Cahier de Yanis</div><div class="cv-s">Moyenne section · Programme d'apprentissage à la maison</div></div>
@@ -422,7 +468,7 @@ objectifs = """<section class="pg prog"><h1>🎯 Objectifs officiels de la moyen
 <tr><td>Faire des groupes de 3, compléter ou barrer</td><td>14, 15, 16</td></tr>
 <tr><td>Reconnaître les chiffres, relier quantité et chiffre</td><td>8, 17, 18</td></tr>
 <tr><td>Combinaisons de couleurs (toutes les façons de ranger)</td><td>19, 20</td></tr>
-<tr><td>Comprendre et raconter une histoire</td><td>12, 13, 21</td></tr></table></section>"""
+<tr><td>Comprendre, décrire et raconter une histoire</td><td>12, 13, 21, 22</td></tr></table></section>"""
 
 css = f"""@page{{size:A4;margin:0}}*{{box-sizing:border-box}}body{{margin:0;font-family:Fredoka,sans-serif;color:{INK}}}
 .pg{{width:210mm;height:297mm;padding:12mm 13mm;page-break-after:always;display:flex;flex-direction:column;position:relative;overflow:hidden}}
@@ -445,8 +491,11 @@ footer{{display:flex;gap:10px;align-items:center;justify-content:center;font-siz
 .pg:not(.prog)::after{{content:counter(p);counter-increment:p;position:absolute;bottom:6mm;right:10mm;font-size:12px;color:#999}}
 body{{counter-reset:p 1}}"""
 
-html = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Cahier de Yanis - MS</title>
+head = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Cahier de Yanis - MS</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Andika&display=swap" rel="stylesheet">
-<style>{css}</style></head><body>{prog}{objectifs}{''.join(pages)}</body></html>"""
-(OUT / "cahier-yanis-ms.html").write_text(html, encoding="utf-8")
-print("html ok", len(pages) + 2, "pages")
+<style>{css}</style></head>"""
+N1 = 12
+(OUT / "cahier-yanis-ms.html").write_text(head + f"<body>{prog}{''.join(pages[:N1])}</body></html>", encoding="utf-8")
+cover2 = objectifs.replace('<section class="pg prog"><h1>', '<section class="pg prog"><div class="cover" style="margin-bottom:12px"><div class="cv-t">Cahier de Yanis · 2</div><div class="cv-s">La suite du cahier 1 · pages 14 à 22</div></div><h1 style="font-size:22px">', 1)
+(OUT / "cahier-yanis-ms-2.html").write_text(head.replace("counter-reset:p 1", "counter-reset:p 13") + f"<body>{cover2}{''.join(pages[N1:])}</body></html>", encoding="utf-8")
+print("ok", N1 + 1, len(pages) - N1 + 1)

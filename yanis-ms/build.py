@@ -498,5 +498,165 @@ pages = [p for p in pages if 'comprendre un récit' not in p]
 N1 = 10
 (OUT / "cahier-yanis-ms.html").write_text(head + f"<body>{prog}{''.join(pages[:N1])}</body></html>", encoding="utf-8")
 cover2 = objectifs.replace('<section class="pg prog"><h1>', '<section class="pg prog"><div class="cover" style="margin-bottom:12px"><div class="cv-t">Cahier de Yanis · 2</div><div class="cv-s">La suite du cahier 1 · pages 12 à 18</div></div><h1 style="font-size:22px">', 1)
-(OUT / "cahier-yanis-ms-2.html").write_text(head.replace("counter-reset:p 1", "counter-reset:p 11") + f"<body>{cover2}{''.join(pages[N1:])}</body></html>", encoding="utf-8")
+(OUT / "cahier-yanis-ms-2.html").write_text(head.replace("counter-reset:p 1", "counter-reset:p 11") + f"<body>{cover2}{''.join(pages[N1:N1+7])}</body></html>", encoding="utf-8")
 print("ok", N1 + 1, len(pages) - N1 + 1)
+
+# ================= CAHIER 3 =================
+N2 = len(pages)
+
+
+def dots(cx, cy, n, r=14, fill=None, gap=38):
+    pos = {1: [(0, 0)], 2: [(-1, -1), (1, 1)], 3: [(-1, -1), (0, 0), (1, 1)], 4: [(-1, -1), (1, -1), (-1, 1), (1, 1)],
+           5: [(-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)], 6: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1)]}[n]
+    return "".join(f'<circle cx="{cx+a*gap/1.6}" cy="{cy+b*gap/1.6}" r="{r}" fill="{fill or INK}"/>' for a, b in pos)
+
+
+def die(x, y, n, s=110):
+    return f'<rect x="{x-s/2}" y="{y-s/2}" width="{s}" height="{s}" rx="18" fill="#fff" stroke="{INK}" stroke-width="3"/>' + dots(x, y, n, s / 11, gap=s * .45)
+
+
+# 19. Groupes de 4
+b = ""
+for i, n in enumerate([4, 2, 6, 3, 5, 1, 4, 7]):
+    col, row = i % 2, i // 2
+    x, y = 15 + col * 345, 10 + row * 152
+    b += frame(x, y, 330, 140, "#f4fbf6", "#bfe5cc")
+    pts = [(50, 42), (190, 98), (260, 42), (120, 98), (120, 42), (260, 98), (190, 42), (50, 98)]
+    for px, py in pts[:n]:
+        b += shape("carre", x + px, y + py, 30, fill=C["vert"], sw=2)
+page("Je fais des groupes de 4", "Dans chaque cadre il faut 4 carrés. S'il en manque, dessine-les. S'il y en a trop, barre ceux en trop.",
+     svg(700, 620, b), "Construire les premiers outils pour structurer sa pensée", "🔢")
+
+# 20. Plus / moins / autant
+b = ""
+pairs = [(3, 5), (4, 4), (6, 2), (2, 3)]
+for i, (a1, a2) in enumerate(pairs):
+    y = 15 + i * 150
+    b += frame(10, y, 330, 135, "#fff", "#cfd6ea") + frame(360, y, 330, 135, "#fff", "#cfd6ea")
+    for j in range(a1):
+        b += apple(45 + (j % 4) * 70, y + 45 + (j // 4) * 55, 40)
+    for j in range(a2):
+        b += ball(395 + (j % 4) * 70, y + 45 + (j // 4) * 55, 38, C["bleu"])
+page("Plus, moins ou autant ?", "Compare les deux cadres de chaque ligne. Entoure celui qui a le PLUS d'objets. S'il y en a autant, colorie les deux petits cadres en vert.",
+     svg(700, 620, b), "Comparer des quantités", "⚖️")
+
+# 21. Le dé : relier
+b = ""
+dn = [3, 6, 1, 5, 2, 4]
+nums = [5, 1, 4, 6, 3, 2]
+for i in range(6):
+    y = 50 + i * 95
+    b += die(80, y, dn[i], 78) + f'<circle cx="160" cy="{y}" r="7" fill="{INK}"/><circle cx="480" cy="{y}" r="7" fill="{INK}"/>'
+    b += f'<text x="580" y="{y+24}" font-size="64" font-family="Andika" fill="{INK}" text-anchor="middle">{nums[i]}</text>'
+page("Les points du dé", "Regarde chaque dé : combien de points ? Essaie de voir sans compter un par un. Relie au bon chiffre.",
+     svg(700, 600, b), "Reconnaître les quantités", "🎲")
+
+# 22. Décomposer 4 et 5
+b = ""
+for r, n in enumerate([4, 4, 5, 5, 5]):
+    y = 25 + r * 115
+    b += f'<text x="20" y="{y+60}" font-size="48" font-family="Andika" fill="{INK}">{n} =</text>'
+    for j in range(n):
+        b += f'<circle cx="{150+j*70}" cy="{y+45}" r="26" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    b += f'<text x="{150+n*70}" y="{y+58}" font-size="30" font-family="Andika" fill="{INK}">...  +  ...</text>'
+page("Je décompose 4 et 5", "Colorie les ronds avec 2 couleurs (rouge et bleu). Chaque ligne doit être différente ! Puis écris combien de rouges + combien de bleus.",
+     svg(700, 600, b), "Composer et décomposer les nombres", "🧩")
+
+# 23. Suites à 3 couleurs (algorithme ABC)
+b = ""
+seqs = [["rouge", "jaune", "bleu"], ["vert", "vert", "orange"], ["violet", "rose", "jaune"], ["bleu", "rouge", "rouge"]]
+for r, sq in enumerate(seqs):
+    y = 70 + r * 145
+    b += f'<line x1="20" y1="{y}" x2="680" y2="{y}" stroke="{INK}" stroke-width="2.5"/>'
+    for j in range(11):
+        filled = j < 5
+        b += f'<circle cx="{45+j*60}" cy="{y}" r="24" fill="{C[sq[j % 3]] if filled else "#fff"}" stroke="{INK}" stroke-width="2.5"/>'
+page("Les suites de 3 couleurs", "Dis les couleurs à voix haute : « rouge, jaune, bleu, rouge… ». Continue chaque collier en coloriant les perles vides.",
+     svg(700, 620, b), "Explorer des suites organisées", "📿")
+
+# 24. Combinaisons de 3 formes
+b = ""
+order0 = ["rond", "carre", "triangle"]
+for i in range(6):
+    col, row = i % 2, i // 2
+    x, y = 20 + col * 345, 20 + row * 195
+    b += frame(x, y, 320, 170, "#fff", "#cfd6ea")
+    if i == 0:
+        for k, sh in enumerate(order0):
+            b += shape(sh, x + 70 + k * 90, y + 85, 62, fill=[C["rouge"], C["bleu"], C["jaune"]][k])
+    else:
+        for k in range(3):
+            b += f'<rect x="{x+38+k*90}" y="{y+52}" width="66" height="66" rx="10" fill="none" stroke="#9aa0b4" stroke-width="2.5" stroke-dasharray="7 6"/>'
+page("Les combinaisons de formes", "Avec un rond, un carré et un triangle, trouve toutes les façons de les ranger. La première est faite. Dessine les 5 autres, toutes différentes.",
+     svg(700, 610, b), "Explorer des suites organisées", "🔷")
+
+# 25. Combinaisons : habiller la tour (2 x 2)
+b = f'<text x="20" y="34" font-size="22" font-family="Fredoka" fill="{INK}">En haut : rouge ou bleu · En bas : jaune ou vert</text>'
+b += f'<rect x="30" y="60" width="70" height="70" rx="10" fill="{C["rouge"]}" stroke="{INK}" stroke-width="2.5"/><rect x="110" y="60" width="70" height="70" rx="10" fill="{C["bleu"]}" stroke="{INK}" stroke-width="2.5"/>'
+b += f'<rect x="230" y="60" width="70" height="70" rx="10" fill="{C["jaune"]}" stroke="{INK}" stroke-width="2.5"/><rect x="310" y="60" width="70" height="70" rx="10" fill="{C["vert"]}" stroke="{INK}" stroke-width="2.5"/>'
+for i in range(4):
+    x = 40 + i * 165
+    b += tower(x, 190, ["rouge", "jaune"], 90, empty=i > 0)
+    b += f'<text x="{x+45}" y="400" font-size="24" font-family="Fredoka" fill="{INK}" text-anchor="middle">{i+1}</text>'
+b += f'<text x="20" y="460" font-size="18" font-family="Andika" fill="{INK}">Combien de tours différentes as-tu trouvées ? ......</text>'
+page("Les tours à 2 étages", "Chaque tour a un étage en haut (rouge ou bleu) et un en bas (jaune ou vert). La première est faite. Colorie les 3 autres : toutes différentes !",
+     svg(700, 480, b), "Explorer des suites organisées", "🎨")
+
+# 26. Reproduire sur quadrillage
+def grid3(x, y, cells, s=56):
+    out = ""
+    for k in range(9):
+        cx, cy = x + (k % 3) * s, y + (k // 3) * s
+        out += f'<rect x="{cx}" y="{cy}" width="{s}" height="{s}" fill="{C[cells[k]] if cells and cells[k] else "#fff"}" stroke="{INK}" stroke-width="2.5"/>'
+    return out
+models = [["rouge", None, None, None, "bleu", None, None, None, "rouge"], [None, "jaune", None, "jaune", "vert", "jaune", None, "jaune", None], ["bleu", "bleu", "bleu", None, None, None, "rouge", None, "rouge"]]
+b = ""
+for r, m in enumerate(models):
+    y = 15 + r * 200
+    b += grid3(60, y, m) + f'<text x="320" y="{y+100}" font-size="50" font-family="Fredoka" fill="{INK}">➜</text>' + grid3(450, y, None)
+page("Je reproduis le modèle", "Regarde le quadrillage de gauche. Colorie les mêmes cases, de la même couleur, dans le quadrillage de droite.",
+     svg(700, 600, b), "Se repérer dans l'espace", "🧭")
+
+# 27. Écrire 6 et compter jusqu'à 6
+b = dotted_digit("6", 60, 110, 100, solid=True) + "".join(dotted_digit("6", 60 + i * 118, 110, 100) for i in range(1, 6))
+b += f'<line x1="10" y1="116" x2="690" y2="116" stroke="#d7dbe8" stroke-width="2"/>'
+for r, n in enumerate([6, 5, 6]):
+    y = 190 + r * 140
+    b += frame(10, y, 680, 120, "#fffaf0", "#ffe0a8")
+    for j in range(n):
+        b += star(60 + j * 80, y + 60, 46)
+    b += box(600, y + 32, 56)
+page("Le chiffre 6", "Repasse le 6 en partant du haut. Puis compte les étoiles de chaque cadre et écris le nombre dans la case.",
+     svg(700, 610, b), "Graphisme et écriture des nombres", "✏️")
+
+# 28. Bilan
+bilan = """<table class="pt" style="font-size:15px"><tr><th>Je sais…</th><th>😀</th><th>🙂</th><th>😐</th></tr>""" + "".join(
+    f"<tr><td>{t}</td><td></td><td></td><td></td></tr>" for t in [
+        "faire des groupes de 3 et de 4", "dire qui a plus, moins ou autant", "reconnaître les points du dé sans compter",
+        "décomposer 4 et 5 de plusieurs façons", "continuer une suite de 3 couleurs", "trouver toutes les façons de ranger 3 formes",
+        "trouver les 4 tours à 2 étages", "reproduire un modèle sur un quadrillage", "écrire les chiffres de 1 à 6"]) + "</table>"
+bilan += '<p class="tip" style="margin-top:14px">🎉 Coloriez le smiley avec Yanis. Ce qui est 😐 se refait avec des objets (jetons, Lego, perles) avant de repasser au papier.</p>'
+page("Mon bilan du cahier 3", "L'adulte lit chaque ligne. Yanis montre le smiley qui correspond, puis on le colorie ensemble.",
+     bilan, "Bilan", "🏅")
+
+cover3 = """<section class="pg prog"><div class="cover" style="margin-bottom:12px"><div class="cv-t">Cahier de Yanis · 3</div><div class="cv-s">La suite des cahiers 1 et 2 · pages 19 à 28</div></div>
+<h3>Ce qu'on travaille dans ce cahier</h3>
+<table class="pt"><tr><th>Page</th><th>Exercice</th><th>Objectif MS</th></tr>
+<tr><td>19</td><td>Groupes de 4</td><td>Constituer une collection de 4 ; compléter ou retirer</td></tr>
+<tr><td>20</td><td>Plus, moins, autant</td><td>Comparer deux collections</td></tr>
+<tr><td>21</td><td>Les points du dé</td><td>Reconnaître une quantité sans compter (jusqu'à 6)</td></tr>
+<tr><td>22</td><td>Décomposer 4 et 5</td><td>4 = 3 + 1 = 2 + 2 ; 5 = 4 + 1 = 3 + 2</td></tr>
+<tr><td>23</td><td>Suites de 3 couleurs</td><td>Continuer un algorithme à 3 éléments</td></tr>
+<tr><td>24</td><td>Combinaisons de formes</td><td>Trouver toutes les façons de ranger 3 objets (6 façons)</td></tr>
+<tr><td>25</td><td>Tours à 2 étages</td><td>Combiner 2 choix × 2 choix (4 tours)</td></tr>
+<tr><td>26</td><td>Reproduire un modèle</td><td>Se repérer sur un quadrillage (dessus, dessous, à côté)</td></tr>
+<tr><td>27</td><td>Le chiffre 6</td><td>Écrire 6 ; dénombrer jusqu'à 6</td></tr>
+<tr><td>28</td><td>Bilan</td><td>Faire le point avec Yanis</td></tr></table>
+<h3>Planning sur 3 semaines</h3>
+<table class="pt"><tr><th>Semaine</th><th>Séance A</th><th>Séance B</th><th>Séance C</th><th>Jeu du week-end</th></tr>
+<tr><td>7</td><td>Groupes de 4 (p. 19)</td><td>Plus, moins, autant (p. 20)</td><td>Les points du dé (p. 21)</td><td>Jeu de dé : avancer de 1 à 6 cases</td></tr>
+<tr><td>8</td><td>Décomposer avec des jetons, puis p. 22</td><td>Suites de couleurs (p. 23)</td><td>Formes à ranger avec de vraies formes, puis p. 24</td><td>Habiller une poupée : 2 hauts × 2 bas</td></tr>
+<tr><td>9</td><td>Tours à 2 étages avec des Lego (p. 25)</td><td>Reproduire (p. 26)</td><td>Chiffre 6 (p. 27)</td><td>Bilan (p. 28) et fête 🎉</td></tr></table>
+<p class="tip">💡 Toujours manipuler d'abord (jetons, Lego, dé, perles), puis faire la page. Séances courtes : 10 à 15 minutes.</p></section>"""
+(OUT / "cahier-yanis-ms-3.html").write_text(head.replace("counter-reset:p 1", "counter-reset:p 18") + f"<body>{cover3}{''.join(pages[N2:])}</body></html>", encoding="utf-8")
+print("cahier 3:", len(pages) - N2 + 1, "pages")

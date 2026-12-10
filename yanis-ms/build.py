@@ -660,3 +660,177 @@ cover3 = """<section class="pg prog"><div class="cover" style="margin-bottom:12p
 <p class="tip">💡 Toujours manipuler d'abord (jetons, Lego, dé, perles), puis faire la page. Séances courtes : 10 à 15 minutes.</p></section>"""
 (OUT / "cahier-yanis-ms-3.html").write_text(head.replace("counter-reset:p 1", "counter-reset:p 18") + f"<body>{cover3}{''.join(pages[N2:])}</body></html>", encoding="utf-8")
 print("cahier 3:", len(pages) - N2 + 1, "pages")
+
+# ================= CAHIER 4 : pages 29 à 38 (découper-coller) =================
+N3 = len(pages)
+
+
+def colle(x, y, w, h):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#fff" stroke="#9aa0b4" stroke-width="2.5" stroke-dasharray="8 6"/>'
+            f'<text x="{x+w/2}" y="{y+h-8}" font-size="12" font-family="Andika" fill="#9aa0b4" text-anchor="middle">colle ici</text>')
+
+
+def piece(x, y, w, h, inner):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" stroke="{INK}" stroke-width="2" stroke-dasharray="7 5"/>{inner}')
+
+
+def bande(y, h=40):
+    return (f'<line x1="0" y1="{y}" x2="700" y2="{y}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="4 6"/>'
+            f'<text x="10" y="{y+28}" font-size="24">✂️</text><text x="44" y="{y+26}" font-size="16" font-family="Fredoka" fill="{INK}">À découper :</text>')
+
+
+# 29. Du plus petit au plus grand
+b = "".join(colle(20 + i * 134, 20, 124, 150) for i in range(5))
+b += f'<text x="20" y="200" font-size="16" font-family="Andika" fill="{INK}">le plus petit ➜</text><text x="680" y="200" font-size="16" font-family="Andika" fill="{INK}" text-anchor="end">➜ le plus grand</text>'
+b += bande(250)
+for i, s in enumerate([70, 30, 100, 50, 85]):
+    b += piece(20 + i * 134, 310, 124, 150, apple(82 + i * 134, 395, s))
+page("Découpe et range les pommes", "Découpe les 5 pommes en suivant les pointillés. Colle-les de la plus petite à la plus grande.",
+     svg(700, 480, b), "Explorer des formes, des grandeurs", "✂️")
+
+# 30. La quantité sous son chiffre
+b = ""
+for i in range(5):
+    b += dotted_digit(str(i + 1), 82 + i * 134, 80, 80, solid=True) + colle(20 + i * 134, 100, 124, 110)
+b += bande(260)
+for i, n in enumerate([3, 5, 1, 4, 2]):
+    b += piece(20 + i * 134, 320, 124, 110, dots(82 + i * 134, 375, n, 11, C["bleu"], 46))
+page("Chaque quantité sous son chiffre", "Découpe les 5 cartes. Compte les points de chaque carte et colle-la sous le bon chiffre.",
+     svg(700, 450, b), "Construire les premiers outils pour structurer sa pensée", "✂️")
+
+# 31. Continuer la suite
+seq = ["rouge", "jaune", "bleu"] * 2
+b = ""
+for i in range(9):
+    x = 15 + i * 75
+    b += (shape("rond", x + 34, 90, 58, fill=C[seq[i]]) if i < 6 else colle(x + 2, 58, 66, 66))
+b += f'<text x="20" y="170" font-size="16" font-family="Andika" fill="{INK}">Regarde bien : rouge, jaune, bleu… et après ?</text>'
+b += bande(220)
+for i, c in enumerate(["bleu", "rouge", "jaune", "vert"]):
+    b += piece(40 + i * 160, 290, 66, 66, shape("rond", 73 + i * 160, 323, 52, fill=C[c]))
+page("Je continue la suite", "Découpe les ronds. Colle les 3 bons ronds dans les cases vides pour continuer la suite. Attention : un rond ne sert à rien !",
+     svg(700, 400, b), "Explorer des suites organisées", "✂️")
+
+# 32. Chaque forme dans son ombre
+ks = ["etoile", "coeur", "triangle", "rond"]
+b = ""
+for i, k in enumerate(ks):
+    x = 30 + (i % 2) * 340
+    y = 20 + (i // 2) * 150
+    b += f'<g opacity=".85">{shape(k, x + 70, y + 65, 90, fill="#3d405b", stroke="#3d405b")}</g>' + colle(x + 160, y + 10, 130, 120)
+b += bande(330)
+for i, (k, c) in enumerate(zip(["rond", "etoile", "coeur", "triangle"], ["orange", "jaune", "rose", "bleu"])):
+    b += piece(25 + i * 168, 390, 150, 140, shape(k, 100 + i * 168, 460, 90, fill=C[c]))
+page("Chaque forme et son ombre", "Découpe les 4 formes. Trouve l'ombre de chaque forme et colle la forme dans la case à côté de son ombre.",
+     svg(700, 550, b), "Explorer des formes", "✂️")
+
+# 33. Groupes de 5
+b = ""
+for i, n in enumerate([5, 3, 7, 4, 6, 2]):
+    col, row = i % 2, i // 2
+    x, y = 15 + col * 345, 10 + row * 190
+    b += frame(x, y, 330, 175, "#fff4f7", "#ffd0dc")
+    pts = [(55, 50), (165, 50), (275, 50), (110, 125), (220, 125), (55, 125), (275, 125)]
+    for px, py in pts[:n]:
+        b += shape("coeur", x + px, y + py, 44, fill=C["rose"], sw=2)
+page("Je fais des groupes de 5", "Dans chaque cadre il faut 5 cœurs. S'il en manque, dessine-les. S'il y en a trop, barre ceux en trop.",
+     svg(700, 580, b), "Construire les premiers outils pour structurer sa pensée", "🔢")
+
+
+# 34. Décomposer 6 (dominos)
+def domino(x, y, a, c, s=90):
+    out = f'<rect x="{x}" y="{y}" width="{2*s}" height="{s}" rx="14" fill="#fff" stroke="{INK}" stroke-width="3"/><line x1="{x+s}" y1="{y+8}" x2="{x+s}" y2="{y+s-8}" stroke="{INK}" stroke-width="2.5"/>'
+    if a:
+        out += dots(x + s / 2, y + s / 2, a, 8, gap=40)
+    if c:
+        out += dots(x + 1.5 * s, y + s / 2, c, 8, gap=40)
+    return out
+
+
+b = ""
+for r, a in enumerate([5, 4, 3, 2, 1]):
+    y = 10 + r * 115
+    b += domino(40, y, a, 0) + f'<text x="320" y="{y+60}" font-size="26" font-family="Fredoka" fill="{INK}">{a} + ....... = 6</text>'
+page("Les dominos du 6", "Chaque domino doit avoir 6 points en tout. Dessine les points qui manquent dans la case vide, puis écris combien tu en as ajouté.",
+     svg(700, 580, b), "Construire les premiers outils pour structurer sa pensée", "🔢")
+
+
+# 35. Puzzle à reconstituer
+def quart(x, y, q, s=150):
+    cols = [["rouge", "jaune"], ["bleu", "orange"]]
+    r_, c_ = q // 2, q % 2
+    o = f'<rect x="{x}" y="{y}" width="{s}" height="{s}" fill="{C[cols[r_][c_]]}" opacity=".35"/>'
+    cx, cy = x + (s if c_ == 0 else 0), y + (s if r_ == 0 else 0)
+    o += f'<clipPath id="q{q}{x}"><rect x="{x}" y="{y}" width="{s}" height="{s}"/></clipPath><g clip-path="url(#q{q}{x})"><circle cx="{cx}" cy="{cy}" r="{s*.75}" fill="none" stroke="{INK}" stroke-width="6"/><circle cx="{cx}" cy="{cy}" r="{s*.38}" fill="{C["violet"]}"/></g>'
+    return o
+
+
+b = f'<text x="20" y="25" font-size="16" font-family="Andika" fill="{INK}">Modèle :</text>'
+b += "".join(quart(20 + (q % 2) * 60, 35 + (q // 2) * 60, q, 60) for q in range(4))
+b += "".join(colle(220 + (q % 2) * 160, 10 + (q // 2) * 160, 150, 150) for q in range(4))
+b += bande(345)
+for i, q in enumerate([3, 0, 2, 1]):
+    b += piece(20 + i * 168, 405, 150, 150, quart(20 + i * 168, 405, q))
+page("Je reconstitue le puzzle", "Découpe les 4 morceaux. Regarde le modèle et colle chaque morceau à sa place pour refaire l'image.",
+     svg(700, 570, b), "Se repérer dans l'espace", "✂️")
+
+# 36. Le chiffre 7
+b = dotted_digit("7", 60, 110, 100, solid=True) + "".join(dotted_digit("7", 60 + i * 118, 110, 100) for i in range(1, 6))
+b += f'<line x1="10" y1="116" x2="690" y2="116" stroke="#d7dbe8" stroke-width="2"/>'
+for r, n in enumerate([7, 6, 7]):
+    y = 190 + r * 140
+    b += frame(10, y, 680, 120, "#f3f7ff", "#cfdcff")
+    for j in range(n):
+        b += ball(55 + j * 72, y + 60, 44)
+    b += box(610, y + 32, 56)
+page("Le chiffre 7", "Repasse le 7 en partant du haut à gauche. Puis compte les ballons de chaque cadre et écris le nombre dans la case.",
+     svg(700, 610, b), "Graphisme et écriture des nombres", "✏️")
+
+
+# 37. Glaces à 2 boules (combinaisons) — découper-coller
+def cone(x, y):
+    return f'<polygon points="{x-34},{y} {x+34},{y} {x},{y+90}" fill="#e9c38b" stroke="{INK}" stroke-width="2.5"/>'
+
+
+parfums = [("fraise", C["rose"]), ("vanille", "#fff3c4"), ("chocolat", C["marron"])]
+b = "".join(f'<circle cx="{60+i*150}" cy="30" r="18" fill="{c}" stroke="{INK}" stroke-width="2"/><text x="{86+i*150}" y="37" font-size="18" font-family="Andika" fill="{INK}">{n}</text>' for i, (n, c) in enumerate(parfums))
+for i in range(3):
+    x = 120 + i * 230
+    b += colle(x - 45, 70, 90, 70) + colle(x - 45, 145, 90, 70) + cone(x, 220)
+b += bande(345)
+for i, (n, c) in enumerate(parfums * 2):
+    b += piece(25 + i * 112, 405, 90, 70, f'<circle cx="{70+i*112}" cy="440" r="30" fill="{c}" stroke="{INK}" stroke-width="2.5"/>')
+page("Les glaces à 2 boules", "Découpe les 6 boules. Fais 3 glaces avec 2 parfums différents. Il ne faut pas 2 glaces pareilles !",
+     svg(700, 510, b), "Explorer des suites organisées", "✂️")
+
+# 38. Bilan
+bilan = """<table class="pt" style="font-size:15px"><tr><th>Je sais…</th><th>😀</th><th>🙂</th><th>😐</th></tr>""" + "".join(
+    f"<tr><td>{t}</td><td></td><td></td><td></td></tr>" for t in [
+        "découper en suivant les pointillés", "coller au bon endroit, sans déborder", "ranger du plus petit au plus grand",
+        "associer une quantité et son chiffre (1 à 5)", "continuer une suite et trouver l'intrus", "faire des groupes de 5",
+        "trouver les façons de faire 6", "reconstituer un puzzle de 4 morceaux", "écrire les chiffres de 1 à 7"]) + "</table>"
+bilan += '<p class="tip" style="margin-top:14px">✂️ Ciseaux à bouts ronds, l\'adulte tient la feuille au début. Bâton de colle : un petit point au dos suffit.</p>'
+page("Mon bilan du cahier 4", "L'adulte lit chaque ligne. Yanis montre le smiley qui correspond, puis on le colorie ensemble.",
+     bilan, "Bilan", "🏅")
+
+cover4 = """<section class="pg prog"><div class="cover" style="margin-bottom:12px"><div class="cv-t">Cahier de Yanis · 4</div><div class="cv-s">Découper, coller, compter · pages 29 à 38</div></div>
+<h3>Ce qu'on travaille dans ce cahier</h3>
+<table class="pt"><tr><th>Page</th><th>Exercice</th><th>Objectif MS</th></tr>
+<tr><td>29</td><td>✂️ Ranger les pommes</td><td>Comparer et ranger des tailles ; découper</td></tr>
+<tr><td>30</td><td>✂️ Quantité sous son chiffre</td><td>Associer une quantité et son chiffre (1 à 5)</td></tr>
+<tr><td>31</td><td>✂️ Continuer la suite</td><td>Algorithme à 3 couleurs, repérer l'intrus</td></tr>
+<tr><td>32</td><td>✂️ Forme et ombre</td><td>Reconnaître une forme par son contour</td></tr>
+<tr><td>33</td><td>Groupes de 5</td><td>Constituer une collection de 5</td></tr>
+<tr><td>34</td><td>Dominos du 6</td><td>Décomposer 6 (5+1, 4+2, 3+3…)</td></tr>
+<tr><td>35</td><td>✂️ Puzzle</td><td>Se repérer dans l'espace, reproduire un modèle</td></tr>
+<tr><td>36</td><td>Le chiffre 7</td><td>Écrire 7 ; dénombrer jusqu'à 7</td></tr>
+<tr><td>37</td><td>✂️ Glaces à 2 boules</td><td>Trouver toutes les paires de 3 parfums (3 glaces)</td></tr>
+<tr><td>38</td><td>Bilan</td><td>Faire le point avec Yanis</td></tr></table>
+<h3>Planning sur 3 semaines</h3>
+<table class="pt"><tr><th>Semaine</th><th>Séance A</th><th>Séance B</th><th>Séance C</th><th>Jeu du week-end</th></tr>
+<tr><td>10</td><td>Pommes (p. 29)</td><td>Quantités (p. 30)</td><td>Suite (p. 31)</td><td>Découper des images dans un catalogue</td></tr>
+<tr><td>11</td><td>Ombres (p. 32)</td><td>Groupes de 5 (p. 33)</td><td>Dominos avec de vrais dominos, puis p. 34</td><td>Puzzle de 12 pièces</td></tr>
+<tr><td>12</td><td>Puzzle (p. 35)</td><td>Chiffre 7 (p. 36)</td><td>Glaces avec pâte à modeler, puis p. 37</td><td>Bilan (p. 38) et fête 🎉</td></tr></table>
+<p class="tip">💡 Pages ✂️ : imprimer en une face. Découper d'abord la bande du bas, puis les pièces une à une.</p></section>"""
+(OUT / "cahier-yanis-ms-4.html").write_text(head.replace("counter-reset:p 1", "counter-reset:p 28") + f"<body>{cover4}{''.join(pages[N3:])}</body></html>", encoding="utf-8")
+print("cahier 4:", len(pages) - N3 + 1, "pages")

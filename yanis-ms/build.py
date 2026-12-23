@@ -834,3 +834,133 @@ cover4 = """<section class="pg prog"><div class="cover" style="margin-bottom:12p
 <p class="tip">💡 Pages ✂️ : imprimer en une face. Découper d'abord la bande du bas, puis les pièces une à une.</p></section>"""
 (OUT / "cahier-yanis-ms-4.html").write_text(head.replace("counter-reset:p 1", "counter-reset:p 28") + f"<body>{cover4}{''.join(pages[N3:])}</body></html>", encoding="utf-8")
 print("cahier 4:", len(pages) - N3 + 1, "pages")
+
+# ================= CAHIER 5 : pages 39 à 48 (nouveaux types) =================
+N4 = len(pages)
+
+# 39. Labyrinthe
+random.seed(5)
+W, H, S = 9, 7, 70
+seen = {(0, 0)}; walls = {(x, y, d) for x in range(W) for y in range(H) for d in "ES"}; st = [(0, 0)]
+while st:
+    x, y = st[-1]; nb = [(x+dx, y+dy, dx, dy) for dx, dy in ((1,0),(-1,0),(0,1),(0,-1)) if 0 <= x+dx < W and 0 <= y+dy < H and (x+dx, y+dy) not in seen]
+    if not nb: st.pop(); continue
+    nx, ny, dx, dy = random.choice(nb)
+    walls.discard((x, y, "E") if dx == 1 else (nx, ny, "E") if dx == -1 else (x, y, "S") if dy == 1 else (nx, ny, "S"))
+    seen.add((nx, ny)); st.append((nx, ny))
+ox, oy = 35, 20
+b = f'<rect x="{ox}" y="{oy}" width="{W*S}" height="{H*S}" fill="#fffaf0" stroke="{INK}" stroke-width="6"/>'
+for x, y, d in walls:
+    if d == "E" and x < W - 1: b += f'<line x1="{ox+(x+1)*S}" y1="{oy+y*S}" x2="{ox+(x+1)*S}" y2="{oy+(y+1)*S}" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
+    if d == "S" and y < H - 1: b += f'<line x1="{ox+x*S}" y1="{oy+(y+1)*S}" x2="{ox+(x+1)*S}" y2="{oy+(y+1)*S}" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
+b += f'<rect x="{ox-4}" y="{oy+6}" width="10" height="{S-12}" fill="#fffaf0"/><rect x="{ox+W*S-6}" y="{oy+(H-1)*S+6}" width="10" height="{S-12}" fill="#fffaf0"/>'
+b += apple(ox + S/2, oy + S/2, 34) + fish(ox + W*S - S/2, oy + (H-.5)*S, 34)
+page("Le labyrinthe", "Aide la pomme à trouver le chemin jusqu'au poisson. Avec le doigt d'abord, puis trace au crayon sans toucher les murs.",
+     svg(700, 530, b), "Se repérer dans l'espace", "🧭")
+
+# 40. Relier les points 1 à 8
+pts = [(350, 40), (470, 190), (640, 200), (510, 320), (560, 500), (350, 400), (140, 500), (190, 320), (60, 200), (230, 190)]
+b = "".join(f'<circle cx="{x}" cy="{y}" r="9" fill="{INK}"/><text x="{x+14}" y="{y-10}" font-size="30" font-family="Fredoka" fill="{C["bleu"]}">{i+1}</text>' for i, (x, y) in enumerate(pts))
+page("Relie les points de 1 à 10", "Pars du 1, puis va au 2, au 3… jusqu'au 10. Reviens au 1. Quel dessin apparaît ? Colorie-le en jaune.",
+     svg(700, 540, b), "Construire les premiers outils pour structurer sa pensée", "🔢")
+
+# 41. L'intrus
+rows = [("rond", "rond", "carre", "rond"), ("triangle", "etoile", "triangle", "triangle"), ("coeur", "coeur", "coeur", "rond")]
+b = ""
+for r, row in enumerate(rows):
+    y = 90 + r * 170
+    b += frame(15, y - 75, 670, 150, "#f4f7ff", "#d4ddff") + "".join(shape(k, 110 + j * 160, y, 90, fill=C[["rouge", "bleu", "rose"][r]]) for j, k in enumerate(row))
+b += frame(15, 530, 670, 150, "#f4f7ff", "#d4ddff") + apple(110, 605, 40) + apple(270, 605, 40) + ball(430, 605, 40) + apple(590, 605, 40)
+page("Trouve l'intrus", "Sur chaque ligne, un dessin n'est pas comme les autres. Barre-le. Dis pourquoi.",
+     svg(700, 690, b), "Explorer des formes, trier", "🔷")
+
+# 42. Symétrie
+b = ""
+for r, cells in enumerate([[1, 0, 0, 1, 1, 0, 1, 1, 0], [0, 1, 1, 1, 0, 0, 1, 0, 1]]):
+    y0 = 20 + r * 280
+    for k in range(18):
+        cx, cy = 80 + (k % 6) * 75, y0 + (k // 6) * 75
+        on = (k % 6) < 3 and cells[(k // 6) * 3 + (k % 6)]
+        b += f'<rect x="{cx}" y="{cy}" width="75" height="75" fill="{C["bleu"] if on else "#fff"}" stroke="{INK}" stroke-width="2.5"/>'
+    b += f'<line x1="305" y1="{y0-12}" x2="305" y2="{y0+237}" stroke="{C["rouge"]}" stroke-width="6" stroke-dasharray="12 8"/>'
+page("Le miroir", "Le trait rouge est un miroir. Colorie de l'autre côté les cases qui sont en face, comme dans un miroir.",
+     svg(700, 560, b), "Se repérer dans l'espace", "🪞")
+
+# 43. Syllabes
+mots = [("chat", 1, cat_ := None), ("pomme", 2, None), ("ballon", 2, None), ("poisson", 2, None), ("soleil", 2, None), ("étoile", 3, None)]
+draw = {"chat": lambda x, y: ladybug(x, y, .8) if False else f'<text x="{x}" y="{y+22}" font-size="64" text-anchor="middle">🐱</text>',
+        "pomme": lambda x, y: apple(x, y, 50), "ballon": lambda x, y: ball(x, y, 46), "poisson": lambda x, y: fish(x, y, 50),
+        "soleil": lambda x, y: f'<text x="{x}" y="{y+22}" font-size="64" text-anchor="middle">☀️</text>', "étoile": lambda x, y: star(x, y, 70)}
+b = ""
+for i, (m, n, _) in enumerate(mots):
+    y = 60 + i * 100
+    b += frame(15, y - 45, 670, 90, "#fffaf0", "#ffe0a8") + draw[m](90, y) + f'<text x="170" y="{y+10}" font-size="26" font-family="Andika">{m}</text>'
+    b += "".join(box(400 + j * 80, y - 25, 50) for j in range(3))
+page("Je frappe les syllabes", "Dis le mot en frappant dans tes mains (pom-me : 2 frappes). Colorie une case par frappe.",
+     svg(700, 640, b), "Langage oral : discriminer les sons", "👏")
+
+# 44. Coloriage magique
+zones = [("rect", 1), ("tri", 2), ("c1", 3), ("c2", 3), ("door", 4), ("sun", 2)]
+b = (f'<rect x="170" y="260" width="360" height="270" fill="#fff" stroke="{INK}" stroke-width="5"/><text x="230" y="420" font-size="44" font-family="Fredoka" fill="#9aa0b4">1</text>'
+     f'<polygon points="150,260 350,90 550,260" fill="#fff" stroke="{INK}" stroke-width="5"/><text x="340" y="220" font-size="44" font-family="Fredoka" fill="#9aa0b4">2</text>'
+     f'<rect x="210" y="300" width="80" height="80" fill="#fff" stroke="{INK}" stroke-width="4"/><text x="240" y="355" font-size="34" font-family="Fredoka" fill="#9aa0b4">3</text>'
+     f'<rect x="410" y="300" width="80" height="80" fill="#fff" stroke="{INK}" stroke-width="4"/><text x="440" y="355" font-size="34" font-family="Fredoka" fill="#9aa0b4">3</text>'
+     f'<rect x="310" y="410" width="80" height="120" fill="#fff" stroke="{INK}" stroke-width="4"/><text x="338" y="485" font-size="34" font-family="Fredoka" fill="#9aa0b4">4</text>'
+     f'<circle cx="610" cy="80" r="55" fill="#fff" stroke="{INK}" stroke-width="4"/><text x="598" y="94" font-size="38" font-family="Fredoka" fill="#9aa0b4">2</text>')
+leg = "".join(f'<rect x="{30+i*170}" y="560" width="40" height="40" rx="8" fill="{c}" stroke="{INK}" stroke-width="2"/><text x="{80+i*170}" y="592" font-size="30" font-family="Fredoka">= {i+1}</text>' for i, c in enumerate([C["orange"], C["rouge"], C["bleu"], C["marron"]]))
+page("Le coloriage magique", "Regarde le chiffre dans chaque partie, puis trouve sa couleur en bas. Colorie avec la bonne couleur.",
+     svg(700, 620, b + leg), "Reconnaître les chiffres de 1 à 4", "🎨")
+
+# 45. Les différences
+def scene(x0, diff):
+    o = frame(x0, 10, 330, 330, "#f4fbff", "#cfe3ff") + cloud(x0 + 220, 50, .7) + apple(x0 + 80, 250, 40)
+    o += ball(x0 + 200, 260, 42, C["bleu"] if not diff else C["rouge"])
+    if not diff: o += star(x0 + 80, 90, 50)
+    o += fish(x0 + 170, 140, 36, C["orange"] if not diff else C["violet"])
+    return o
+page("Les 3 différences", "Regarde bien les 2 images. Trouve les 3 choses qui ne sont pas pareilles. Entoure-les sur l'image de droite.",
+     svg(700, 360, scene(10, False) + scene(360, True)), "Observer, comparer", "🔍")
+
+# 46. Dessus / dessous / à côté
+b = (f'<rect x="200" y="200" width="300" height="25" rx="6" fill="{C["marron"]}"/><rect x="220" y="225" width="20" height="170" fill="{C["marron"]}"/><rect x="460" y="225" width="20" height="170" fill="{C["marron"]}"/>'
+     f'<line x1="20" y1="395" x2="680" y2="395" stroke="{INK}" stroke-width="4"/>')
+page("Dessus, dessous, à côté", "Écoute bien. Dessine une pomme SUR la table. Dessine un ballon SOUS la table. Dessine une étoile À CÔTÉ de la table.",
+     svg(700, 420, b), "Se repérer dans l'espace : le vocabulaire", "🧭")
+
+# 47. Graphisme : boucles
+b = ""
+for r in range(3):
+    y = 90 + r * 160
+    path = f"M40 {y+40} " + " ".join(f"c 30 0 40 -70 10 -70 c -30 0 -20 70 10 70 c 20 0 30 0 40 0" for _ in range(8))
+    b += (f'<path d="{path}" stroke="{C["violet"]}" stroke-width="5" fill="none"/>' if r == 0 else f'<path d="{path}" stroke="#9aa0b4" stroke-width="6" stroke-dasharray="3 12" stroke-linecap="round" fill="none"/>')
+page("Les boucles", "Repasse sur les boucles en suivant le modèle violet. Ne lève pas le crayon : ça tourne, ça monte, ça redescend.",
+     svg(700, 520, b), "Graphisme : les boucles (préparent l'écriture)", "✏️")
+
+# 48. Bilan
+bilan = """<table class="pt" style="font-size:15px"><tr><th>Je sais…</th><th>😀</th><th>🙂</th><th>😐</th></tr>""" + "".join(
+    f"<tr><td>{t}</td><td></td><td></td><td></td></tr>" for t in [
+        "sortir d'un labyrinthe", "relier les points de 1 à 10", "trouver l'intrus et dire pourquoi", "colorier comme dans un miroir",
+        "frapper les syllabes d'un mot", "colorier en suivant les chiffres", "trouver des différences", "placer dessus, dessous, à côté", "faire des boucles"]) + "</table>"
+page("Mon bilan du cahier 5", "L'adulte lit chaque ligne. Yanis montre le smiley qui correspond, puis on le colorie ensemble.", bilan, "Bilan", "🏅")
+
+cover5 = """<section class="pg prog"><div class="cover" style="margin-bottom:12px"><div class="cv-t">Cahier de Yanis · 5</div><div class="cv-s">Nouveaux défis · pages 39 à 48</div></div>
+<h3>Ce qu'on travaille dans ce cahier</h3>
+<table class="pt"><tr><th>Page</th><th>Exercice</th><th>Objectif MS</th></tr>
+<tr><td>39</td><td>Labyrinthe</td><td>Se repérer, anticiper un chemin, tenir le crayon</td></tr>
+<tr><td>40</td><td>Relier 1 à 10</td><td>Suite des nombres, reconnaître les chiffres</td></tr>
+<tr><td>41</td><td>L'intrus</td><td>Trier, justifier (« parce que… »)</td></tr>
+<tr><td>42</td><td>Le miroir</td><td>Symétrie sur quadrillage</td></tr>
+<tr><td>43</td><td>Les syllabes</td><td>Conscience phonologique : frapper les syllabes</td></tr>
+<tr><td>44</td><td>Coloriage magique</td><td>Associer chiffre et code couleur (1 à 4)</td></tr>
+<tr><td>45</td><td>Les 3 différences</td><td>Observation fine, comparer</td></tr>
+<tr><td>46</td><td>Dessus, dessous, à côté</td><td>Vocabulaire de l'espace, comprendre une consigne</td></tr>
+<tr><td>47</td><td>Les boucles</td><td>Graphisme : boucles continues</td></tr>
+<tr><td>48</td><td>Bilan</td><td>Faire le point avec Yanis</td></tr></table>
+<h3>Planning sur 3 semaines</h3>
+<table class="pt"><tr><th>Semaine</th><th>Séance A</th><th>Séance B</th><th>Séance C</th><th>Jeu du week-end</th></tr>
+<tr><td>13</td><td>Labyrinthe (p. 39)</td><td>Relier 1 à 10 (p. 40)</td><td>Intrus (p. 41)</td><td>Parcours dans la maison avec un plan</td></tr>
+<tr><td>14</td><td>Miroir avec un vrai miroir, puis p. 42</td><td>Syllabes en tapant des mains (p. 43)</td><td>Coloriage magique (p. 44)</td><td>Jeu « Jacques a dit » : dessus, dessous</td></tr>
+<tr><td>15</td><td>Différences (p. 45)</td><td>Dessus / dessous (p. 46)</td><td>Boucles (p. 47)</td><td>Bilan (p. 48) et fête 🎉</td></tr></table>
+<p class="tip">💡 Page 43 : chat = 1 frappe, pomme / ballon / poisson / soleil = 2, étoile = 3 (é-toi-le). Page 40 : le dessin est une étoile.</p></section>"""
+(OUT / "cahier-yanis-ms-5.html").write_text(head.replace("counter-reset:p 1", "counter-reset:p 38") + f"<body>{cover5}{''.join(pages[N4:])}</body></html>", encoding="utf-8")
+print("cahier 5:", len(pages) - N4 + 1, "pages")

@@ -157,3 +157,108 @@ html = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Cah
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Andika&display=swap" rel="stylesheet"><style>{css}</style></head><body>{cover}{''.join(pages)}</body></html>"""
 (OUT / "cahier-yasmine-2ans.html").write_text(html, encoding="utf-8")
 print(len(pages) + 1, "pages")
+
+# ================= CAHIER 2 : chiffres, lettres, bases =================
+pages.clear()
+
+
+def big(ch, x, y, size=380, col="#c7cbe0", fill="none"):
+    return (f'<text x="{x}" y="{y}" font-size="{size}" font-family="Fredoka" font-weight="600" text-anchor="middle" fill="{fill}" '
+            f'stroke="{col}" stroke-width="14" stroke-linejoin="round">{ch}</text>')
+
+
+def gom(x, y, r=26, col="#fff"):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}" stroke="{INK}" stroke-width="3" stroke-dasharray="6 6"/>'
+
+
+# Y de Yasmine
+b = f'<path d="M140 60 L300 240 L460 60 M300 240 L300 430" stroke="#ffc2d4" stroke-width="90" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' + "".join(gom(x, y) for x, y in [(150, 72), (225, 155), (450, 72), (375, 155), (300, 245), (300, 335), (300, 420)])
+page("Le Y de Yasmine", "Montre la lettre : « C'est le Y de Yasmine ! » Elle passe le doigt dessus, puis colle une gommette sur chaque rond.",
+     svg(600, 460, b), "À 2 ans on ne demande pas de reconnaître les lettres : on les rencontre. La 1re qui compte, c'est celle de son prénom.", "🔤 Lettres")
+
+# Prénom
+b = "".join(f'<rect x="{10+i*84}" y="60" width="76" height="110" rx="14" fill="{c}" opacity=".25"/>' + big(l, 48 + i * 84, 150, 100, INK, "#fff")
+            for i, (l, c) in enumerate(zip("YASMINE", [C["rose"], C["jaune"], C["bleu"], C["orange"], C["violet"], C["rouge"], C["feuille"]])))
+b += f'<text x="300" y="260" font-size="22" font-family="Andika" text-anchor="middle" fill="{INK}">Colorie chaque lettre de sa couleur</text>'
+b += "".join(big(l, 48 + i * 84, 420, 100, "#c7cbe0") for i, l in enumerate("YASMINE"))
+page("Mon prénom", "Lis le prénom en montrant chaque lettre du doigt. En bas, Yasmine colorie les lettres comme elle veut.",
+     svg(600, 460, b), "Afficher son prénom sur sa chambre, son verre, son porte-manteau : elle le reconnaîtra comme une image.", "🔤 Lettres")
+
+
+def numpage(n, obj, label):
+    b = big(str(n), 140, 330, 360, C["bleu"], "#e0ecff")
+    pos = [[(450, 230)], [(400, 160), (500, 300)], [(400, 120), (500, 230), (400, 340)]][n - 1]
+    b += "".join(obj(x, y) for x, y in pos)
+    b += f'<text x="300" y="440" font-size="40" font-family="Fredoka" text-anchor="middle" fill="{INK}">{label}</text>'
+    return svg(600, 460, b)
+
+
+page("Un", "Passe le doigt sur le 1. Montre : « UNE pomme. » Touche la pomme en disant « un ! »", numpage(1, lambda x, y: apple(x, y, 70), "1 pomme"),
+     "Montrer 1 doigt en même temps. Toute la journée : « un biscuit, une chaussure ».", "🔢 Chiffres")
+page("Deux", "Passe le doigt sur le 2. Touche chaque ballon : « un, deux ! » Montre 2 doigts.", numpage(2, lambda x, y: ball(x, y, 60, "#ffd6da"), "2 ballons"),
+     "Deux, c'est partout sur le corps : 2 yeux, 2 mains, 2 pieds. Jouer à les montrer.", "🔢 Chiffres")
+page("Trois", "Passe le doigt sur le 3. Touche chaque soleil : « un, deux, trois ! »", numpage(3, lambda x, y: sun(x, y, 34), "3 soleils"),
+     "Compter en touchant chaque objet, toujours dans le même ordre. Comptine : « 1, 2, 3, nous irons au bois ».", "🔢 Chiffres")
+
+# Combien ? 1 2 3
+b = ""
+for r, n in enumerate([2, 1, 3]):
+    y = 80 + r * 150
+    b += f'<rect x="10" y="{y-65}" width="580" height="130" rx="20" fill="#fff8e6"/>' + "".join(apple(70 + j * 110, y, 42) for j in range(n))
+    b += "".join(f'<circle cx="{410+k*65}" cy="{y}" r="27" fill="#fff" stroke="{INK}" stroke-width="3"/><text x="{410+k*65}" y="{y+12}" font-size="32" font-family="Fredoka" text-anchor="middle">{k+1}</text>' for k in range(3))
+page("Combien de pommes ?", "Comptez ensemble les pommes de chaque ligne. Puis montre-lui le bon chiffre et faites-le entourer ou toucher.",
+     svg(600, 460, b), "Si elle se trompe, recompter ensemble en touchant. Le but : entendre « un, deux, trois » associé aux objets.", "🔢 Chiffres")
+
+# Le rond
+b = "".join(dash(f"M{x+70} {y} a70 70 0 1 0 0.1 0", 7, c) for (x, y), c in zip([(150, 150), (450, 150), (150, 360), (450, 360)], [C["rouge"], C["bleu"], C["jaune"], C["violet"]]))
+page("Je fais des ronds", "Avec le doigt, tourne sur chaque rond. Puis avec un gros crayon. « Ça tourne, ça tourne ! »",
+     svg(600, 580, b), "Le rond est la 1re forme. Jouer aussi : faire des ronds dans le sable, la mousse, la farine.", "🔷 Formes")
+
+# Couleurs
+cols = [("rouge", C["rouge"]), ("bleu", C["bleu"]), ("jaune", C["jaune"])]
+b = ""
+for i, (n, c) in enumerate(cols):
+    y = 80 + i * 150
+    b += f'<circle cx="90" cy="{y}" r="45" fill="{c}" stroke="{INK}" stroke-width="4"/><text x="90" y="{y+72}" font-size="22" font-family="Fredoka" text-anchor="middle">{n}</text>'
+    b += "".join(gom(240 + j * 100, y, 32) for j in range(4))
+page("Rouge, bleu, jaune", "Donne des gommettes des 3 couleurs. Sur chaque ligne, Yasmine colle les gommettes de la même couleur que le gros rond.",
+     svg(600, 460, b), "Commencer par 2 couleurs seulement si 3 c'est trop. Dire la couleur à chaque gommette.", "🎨 Couleurs")
+
+# Visage
+b = (f'<circle cx="300" cy="240" r="200" fill="#ffe0c2" stroke="{INK}" stroke-width="6"/>'
+     f'<circle cx="230" cy="200" r="22" fill="{INK}"/><circle cx="370" cy="200" r="22" fill="{INK}"/>'
+     f'<path d="M300 230 q-18 50 0 60" stroke="{INK}" stroke-width="5" fill="none"/><path d="M230 330 q70 50 140 0" stroke="{C["rouge"]}" stroke-width="8" fill="none" stroke-linecap="round"/>'
+     f'<ellipse cx="96" cy="240" rx="22" ry="40" fill="#ffe0c2" stroke="{INK}" stroke-width="5"/><ellipse cx="504" cy="240" rx="22" ry="40" fill="#ffe0c2" stroke="{INK}" stroke-width="5"/>'
+     f'<path d="M120 160 Q300 -20 480 160" stroke="{C["marron"]}" stroke-width="30" fill="none"/>')
+page("Mon visage", "« Montre les yeux ! Le nez ! La bouche ! Les oreilles ! » Puis montre-les sur ton visage et sur le sien.",
+     svg(600, 460, b), "Les parties du corps font partie des premiers mots. Chanson : « Jean Petit qui danse ».", "🗣️ Langage")
+
+# Jour / nuit
+b = f'<rect x="10" y="10" width="285" height="420" rx="24" fill="#dff1ff"/><rect x="305" y="10" width="285" height="420" rx="24" fill="#2b2d6e"/>'
+b += sun(150, 170, 60) + f'<path d="M490 120 a80 80 0 1 0 0 150 a60 60 0 1 1 0 -150z" fill="{C["jaune"]}"/>'
+b += "".join(f'<text x="{x}" y="{y}" font-size="28">⭐</text>' for x, y in [(360, 90), (540, 330), (380, 360)])
+b += f'<text x="150" y="400" font-size="34" font-family="Fredoka" text-anchor="middle">le jour</text><text x="447" y="400" font-size="34" font-family="Fredoka" text-anchor="middle" fill="#fff">la nuit</text>'
+page("Le jour et la nuit", "« Le jour, il y a le soleil, on joue. La nuit, il y a la lune, on dort. » Montre-moi la nuit !",
+     svg(600, 440, b), "Premiers repères du temps : raconter la journée (« d'abord le bain, après le dodo »).", "🧭 Temps")
+
+# Bilan
+rows = ["Montre le Y de son prénom", "Récite « un, deux, trois » avec l'adulte", "Montre 1 ou 2 doigts quand on demande", "Fait des ronds (même imparfaits)",
+        "Trie 2 couleurs", "Nomme ou montre yeux, nez, bouche", "Distingue jour / nuit sur l'image", "Regarde un livre et nomme des images"]
+bil = '<table class="pt"><tr><th>J\'observe que Yasmine…</th><th>Oui</th><th>Parfois</th><th>Pas encore</th></tr>' + "".join(f"<tr><td>{r}</td><td></td><td></td><td></td></tr>" for r in rows) + "</table>"
+bil += '<p class="tip">« Pas encore » est la réponse la plus fréquente à 2 ans, et c\'est normal. On refait dans quelques mois.</p>'
+page("Ce que j'observe", "L'adulte coche en observant pendant le jeu, sans faire passer de test.", bil, "Garder le cahier : ce sera un beau souvenir.", "🏅 Bilan")
+
+cover = """<section class="pg prog"><div class="cover"><div class="cv-t">Yasmine · cahier 2</div><div class="cv-s">Les chiffres, les lettres, les bases · 2 ans</div></div>
+<h3>Quelles bases à 2 ans ?</h3>
+<p class="intro">À 2 ans, on ne fait pas « apprendre » les chiffres et les lettres comme à l'école : on les fait <b>rencontrer</b>, dans le jeu. Ce qui compte vraiment à cet âge : le <b>langage</b> (comprendre et dire des mots), le <b>sens</b> de « un, deux, beaucoup », et le plaisir.</p>
+<table class="pt"><tr><th style="width:24%">Base</th><th>Ce qui est adapté à 2 ans</th><th>Ce qui viendra plus tard</th><th style="width:14%">Pages</th></tr>
+<tr><td>🔤 Lettres</td><td>Voir la 1re lettre de son prénom et son prénom entier, comme une image</td><td>Nommer les lettres (3-4 ans), les écrire (4-5 ans)</td><td>1, 2</td></tr>
+<tr><td>🔢 Chiffres</td><td>Entendre « un, deux, trois » ; montrer 1-2 doigts ; voir les chiffres 1, 2, 3</td><td>Compter vraiment jusqu'à 3 (3 ans), jusqu'à 5-10 (4-5 ans)</td><td>3 à 6</td></tr>
+<tr><td>🔷 Formes</td><td>Faire des ronds ; encastrer rond, carré</td><td>Nommer carré, triangle (3-4 ans)</td><td>7</td></tr>
+<tr><td>🎨 Couleurs</td><td>Trier 2 ou 3 couleurs (même sans les nommer)</td><td>Nommer les couleurs (2 ans ½ - 3 ans)</td><td>8</td></tr>
+<tr><td>🗣️ Langage</td><td>Parties du visage et du corps, objets du quotidien</td><td>Petites phrases (2 ans ½ - 3 ans)</td><td>9</td></tr>
+<tr><td>🧭 Temps</td><td>Jour / nuit, avant / après dans la routine</td><td>Matin, midi, soir ; jours de la semaine (4 ans)</td><td>10</td></tr></table>
+<h3>Comment s'en servir</h3>
+<p class="tip">⏱️ Une page, 5 à 10 minutes, dans la bonne humeur. On s'arrête dès qu'elle décroche.<br>🧸 Toujours avec du concret : vraies pommes, doigts, gommettes, lettres aimantées.<br>📚 Lire des imagiers et des comptines chaque jour compte plus que n'importe quel cahier.<br>⚠️ Adulte toujours présent (gommettes, petits objets).</p></section>"""
+(OUT / "cahier-yasmine-2ans-2.html").write_text(html.split("<body>")[0] + f"<body>{cover}{''.join(pages)}</body></html>", encoding="utf-8")
+print("cahier 2:", len(pages) + 1, "pages")

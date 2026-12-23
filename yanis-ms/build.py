@@ -964,3 +964,111 @@ cover5 = """<section class="pg prog"><div class="cover" style="margin-bottom:12p
 <p class="tip">💡 Page 43 : chat = 1 frappe, pomme / ballon / poisson / soleil = 2, étoile = 3 (é-toi-le). Page 40 : le dessin est une étoile.</p></section>"""
 (OUT / "cahier-yanis-ms-5.html").write_text(head.replace("counter-reset:p 1", "counter-reset:p 38") + f"<body>{cover5}{''.join(pages[N4:])}</body></html>", encoding="utf-8")
 print("cahier 5:", len(pages) - N4 + 1, "pages")
+
+# ================= CAHIER 6 : pages 49 à 58 (langage oral, expression) =================
+N5 = len(pages)
+
+
+PH = {"⚽": "un ballon", "🍎": "une pomme", "🚗": "une voiture", "🐟": "un poisson", "🌙": "la lune", "🦋": "un papillon",
+      "😴": "un garçon qui dort", "🍽️": "une fille qui mange", "🏃": "un garçon qui court", "🛁": "une fille dans le bain", "🎨": "un enfant qui peint", "📖": "un enfant qui lit",
+      "🥚": "un œuf", "🐣": "le poussin sort de l'œuf", "🐥": "un petit poussin", "🌱": "une graine qui pousse", "🌿": "une petite plante", "🌻": "un tournesol",
+      "🐶": "un chien", "😀": "enfant content", "😢": "enfant triste", "😡": "enfant en colère", "😨": "enfant qui a peur", "😲": "enfant surpris",
+      "🐘": "un éléphant", "🐭": "une souris", "🔥": "un feu", "🧊": "un glaçon", "🌞": "le jour, soleil", "🍓": "des fruits", "🐄": "des animaux", "👕": "des vêtements", "🍳": "une cuisine"}
+
+
+def em(e, x, y, s=90):
+    if e == "🐱":
+        return f'<text x="{x}" y="{y+s*.35}" font-size="{s}" text-anchor="middle">{e}</text>'
+    d = PH.get(e, e); w = s * 1.6
+    return (f'<rect x="{x-w/2}" y="{y-s/2}" width="{w}" height="{s}" rx="8" fill="#f3f4f8" stroke="#9aa0b4" stroke-width="2" stroke-dasharray="6 5"/>'
+            f'<text x="{x}" y="{y-4}" font-size="{max(11,s/6)}" font-family="Andika" text-anchor="middle" fill="#6b7080">🖼️ Image :</text>'
+            f'<text x="{x}" y="{y+s/6}" font-size="{max(11,s/6)}" font-family="Andika" text-anchor="middle" fill="{INK}">{d}</text>')
+
+
+def cards(items, cols=3, w=210, h=170, s=90, lab=True):
+    o = ""
+    for i, (e, t) in enumerate(items):
+        x, y = 10 + (i % cols) * (w + 20), 10 + (i // cols) * (h + 20)
+        o += frame(x, y, w, h, "#fff", "#d9def0") + em(e, x + w / 2, y + h / 2 - (12 if lab else 0), s)
+        if lab and t:
+            o += f'<text x="{x+w/2}" y="{y+h-14}" font-size="20" font-family="Andika" text-anchor="middle" fill="#6b7080">{t}</text>'
+    return o
+
+
+def modele(t):
+    return f'<p class="tip" style="font-size:17px;margin-top:10px">💬 Phrase modèle : <b>{t}</b></p>'
+
+
+page("Je dis : un, une", "Montre chaque image. Yanis dit la phrase entière : « C'est un ballon. » « C'est une pomme. » Pas juste « ballon ».",
+     svg(700, 380, cards([("⚽", ""), ("🍎", ""), ("🚗", ""), ("🐟", ""), ("🌙", ""), ("🦋", "")], lab=False)) + modele("C'est un… / C'est une…"),
+     "Langage oral : vocabulaire et petits mots (déterminants)", "🗣️")
+
+page("Qui fait quoi ?", "Pour chaque image, Yanis dit qui fait quoi, avec une phrase complète.",
+     svg(700, 380, cards([("😴", "dormir"), ("🍽️", "manger"), ("🏃", "courir"), ("🛁", "se laver"), ("🎨", "dessiner"), ("📖", "lire")])) + modele("Le garçon dort. / La fille mange."),
+     "Langage oral : faire des phrases (sujet + verbe)", "🗣️")
+
+b = ""
+for i, (dx, dy, t) in enumerate([(0, -70, "sur"), (0, 60, "dans"), (110, 0, "à côté de"), (0, 110, "sous"), (-25, -10, "derrière"), (0, 20, "devant")]):
+    x, y = 10 + (i % 3) * 230, 10 + (i // 3) * 230
+    b += frame(x, y, 210, 210, "#fff", "#d9def0")
+    bx, by = x + 90, y + 100
+    if t == "dans":
+        b += em("🐱", bx, by - 10, 60) + f'<rect x="{bx-48}" y="{by}" width="96" height="60" fill="#e9c38b" stroke="{INK}" stroke-width="3"/>'
+    elif t == "derrière":
+        b += em("🐱", bx + 30, by - 30, 60) + f'<rect x="{bx-48}" y="{by-20}" width="96" height="80" fill="#e9c38b" stroke="{INK}" stroke-width="3"/>'
+    else:
+        b += f'<rect x="{bx-48}" y="{by-20}" width="96" height="80" fill="#e9c38b" stroke="{INK}" stroke-width="3"/>' + em("🐱", bx + dx, by + dy - 10, 60)
+page("Où est le chat ?", "Demande : « Où est le chat ? » Yanis répond avec une phrase : « Le chat est sur la boîte. »",
+     svg(700, 460, b) + modele("Le chat est sur / sous / dans / à côté de / devant / derrière la boîte."),
+     "Langage oral : les mots de l'espace", "🗣️")
+
+b = ""
+for r, seq in enumerate([["🥚", "🐣", "🐥"], ["🌱", "🌿", "🌻"]]):
+    for j, e in enumerate(seq):
+        x, y = 10 + j * 230, 10 + r * 230
+        b += frame(x, y, 210, 210, "#fffaf0", "#ffe0a8") + em(e, x + 105, y + 95, 100) + f'<text x="{x+105}" y="{y+195}" font-size="20" font-family="Fredoka" text-anchor="middle">{["d\'abord", "ensuite", "à la fin"][j]}</text>'
+page("Je raconte en 3 images", "Yanis raconte chaque histoire avec « d'abord », « ensuite », « à la fin ». Aide-le avec des questions, puis laisse-le recommencer seul.",
+     svg(700, 460, b) + modele("D'abord il y a un œuf. Ensuite le poussin sort. À la fin c'est un petit poussin."),
+     "Langage oral : raconter dans l'ordre", "🗣️")
+
+page("Les devinettes", "Lis une devinette, Yanis trouve. Puis c'est lui qui fait deviner : il donne 3 indices (couleur, forme, à quoi ça sert).",
+     '<div class="story" style="font-size:20px"><p>🍌 Je suis jaune, long, et on m\'épluche pour me manger. Qui suis-je ?</p><p>🚒 Je suis rouge, j\'ai une sirène et une grande échelle. Qui suis-je ?</p><p>🐘 Je suis très gros, gris, et j\'ai une trompe. Qui suis-je ?</p><p>☂️ On m\'ouvre quand il pleut. Qui suis-je ?</p></div>'
+     + svg(700, 200, cards([("🍎", "à toi !"), ("🐶", "à toi !"), ("⚽", "à toi !")], h=170))
+     + modele("C'est rouge, c'est rond, ça se mange. Qu'est-ce que c'est ?"),
+     "Langage oral : décrire avec des mots précis", "🗣️")
+
+page("Comment il se sent ?", "Montre chaque visage. Yanis dit l'émotion, puis pourquoi : « Il est triste parce que… ». Ensuite : « Et toi, quand es-tu content ? »",
+     svg(700, 380, cards([("😀", "content"), ("😢", "triste"), ("😡", "en colère"), ("😨", "a peur"), ("😲", "surpris"), ("😴", "fatigué")])) + modele("Il est triste parce qu'il a perdu son ballon."),
+     "Langage oral : dire ses émotions, utiliser « parce que »", "🗣️")
+
+page("Les contraires", "Montre les 2 images. Yanis complète la phrase de l'adulte avec le mot contraire.",
+     svg(700, 380, cards([("🐘", "grand"), ("🐭", "…"), ("🔥", "chaud"), ("🧊", "…"), ("🌞", "jour"), ("🌙", "…")])) + modele("L'éléphant est grand, la souris est… petite !"),
+     "Langage oral : vocabulaire, les contraires", "🗣️")
+
+page("Je cherche des mots", "Jeu rapide : « Dis-moi 3 fruits ! » Yanis dessine ou colle une gommette par mot trouvé. Puis 3 animaux, 3 vêtements, 3 choses de la cuisine.",
+     svg(700, 460, "".join(frame(10 + (i % 2) * 345, 10 + (i // 2) * 225, 330, 210, "#f4f7ff", "#d4ddff") + em(e, 10 + (i % 2) * 345 + 60, 10 + (i // 2) * 225 + 60, 60)
+                          + f'<text x="{10+(i%2)*345+110}" y="{10+(i//2)*225+80}" font-size="26" font-family="Fredoka">{t}</text>' + "".join(box(10 + (i % 2) * 345 + 40 + k * 95, 10 + (i // 2) * 225 + 120, 70) for k in range(3))
+                          for i, (e, t) in enumerate([("🍓", "les fruits"), ("🐄", "les animaux"), ("👕", "les vêtements"), ("🍳", "la cuisine")]))),
+     "Langage oral : trouver et ranger les mots", "🗣️")
+
+page("Mon week-end", "Yanis dessine ce qu'il a fait. Puis il raconte, l'adulte écrit ses phrases exactement, et relit à voix haute.",
+     svg(700, 330, frame(10, 10, 680, 310, "#fff", "#d9def0")) + '<div style="font-family:Andika;font-size:17px;line-height:2.1">Yanis raconte : ' + "<br>" + "…" * 70 + "<br>" + "…" * 70 + "<br>" + "…" * 70 + "</div>",
+     "Langage oral : raconter un moment vécu (dictée à l'adulte)", "🗣️")
+
+conseils = '<div class="story" style="font-size:16px;line-height:1.55"><h2>Aider Yanis à parler, chaque jour</h2><p>🔁 <b>Reformuler sans corriger</b> : il dit « moi a mangé gâteau » → « Ah oui, tu as mangé un gâteau ! ». Ne pas lui faire répéter.</p><p>❓ <b>Questions ouvertes</b> : « Qu\'est-ce que tu as fait ? » plutôt que « C\'était bien ? » (oui / non).</p><p>⏳ <b>Lui laisser le temps</b> de finir sa phrase, sans terminer à sa place.</p><p>➕ <b>Ajouter un mot</b> : il dit « voiture » → « Une voiture rouge ! ».</p><p>📚 <b>Lire chaque soir</b> et lui demander de raconter la fin.</p><p>📵 Moins d\'écrans, plus de conversation à table et en voiture.</p></div>'
+conseils += '<table class="pt" style="font-size:14px;margin-top:10px"><tr><th>Yanis sait…</th><th>😀</th><th>🙂</th><th>😐</th></tr>' + "".join(f"<tr><td>{t}</td><td></td><td></td><td></td></tr>" for t in [
+    "dire « c'est un / une… »", "faire une phrase avec qui fait quoi", "dire où est un objet", "raconter 3 images dans l'ordre", "décrire un objet avec 3 indices", "dire une émotion avec « parce que »", "raconter son week-end"]) + "</table>"
+conseils += '<p class="tip">🩺 Si les difficultés persistent (phrases très courtes à 4 ans, difficile à comprendre pour les autres), en parler à la maîtresse et au médecin : un bilan chez l\'orthophoniste peut beaucoup aider.</p>'
+page("Conseils et bilan", "Pour les parents : à lire avant de commencer. Le bilan se remplit après 3 semaines.", conseils, "Bilan", "🏅")
+
+cover6 = """<section class="pg prog"><div class="cover" style="margin-bottom:12px"><div class="cv-t">Cahier de Yanis · 6</div><div class="cv-s">Je parle, je raconte · pages 49 à 58</div></div>
+<h3>Un cahier qui se fait surtout à l'oral</h3><p class="intro">Ici Yanis n'écrit presque pas : il <b>parle</b>. L'adulte montre, pose une question, attend, puis reprend la réponse en phrase complète. Programme MS (langage oral) : parler en phrases, enrichir le vocabulaire, raconter, décrire, dire ses émotions.</p>
+<table class="pt"><tr><th>Page</th><th>Activité</th><th>Ce qu'on travaille</th></tr>
+<tr><td>49</td><td>C'est un… / une…</td><td>Phrase complète, déterminants</td></tr><tr><td>50</td><td>Qui fait quoi ?</td><td>Sujet + verbe</td></tr>
+<tr><td>51</td><td>Où est le chat ?</td><td>Sur, sous, dans, devant, derrière, à côté</td></tr><tr><td>52</td><td>Raconter 3 images</td><td>D'abord, ensuite, à la fin</td></tr>
+<tr><td>53</td><td>Devinettes</td><td>Décrire avec précision</td></tr><tr><td>54</td><td>Les émotions</td><td>Dire ce qu'on ressent, « parce que »</td></tr>
+<tr><td>55</td><td>Les contraires</td><td>Vocabulaire</td></tr><tr><td>56</td><td>Je cherche des mots</td><td>Trouver et classer des mots</td></tr>
+<tr><td>57</td><td>Mon week-end</td><td>Raconter un moment vécu</td></tr><tr><td>58</td><td>Conseils et bilan</td><td>Pour les parents</td></tr></table>
+<h3>Rythme</h3><p class="tip">🗓️ Une page par jour, 10 minutes, et la refaire plusieurs fois dans la semaine (il progresse en répétant). Lire d'abord la page 58.</p></section>"""
+(OUT / "cahier-yanis-ms-6.html").write_text(head.replace("counter-reset:p 1", "counter-reset:p 48") + f"<body>{cover6}{''.join(pages[N5:])}</body></html>", encoding="utf-8")
+print("cahier 6:", len(pages) - N5 + 1, "pages")
